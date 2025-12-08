@@ -6,8 +6,8 @@ import { useSession } from "next-auth/react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { 
-  ArrowLeft, BookOpen, Calendar, FileText, Star, User, 
+import {
+  ArrowLeft, BookOpen, Calendar, FileText, Star, User,
   CheckCircle, XCircle, Plus, Minus, Clock, MessageSquare, Trash2, Pencil
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -91,7 +91,7 @@ export default function BookDetailPage() {
           'Content-Type': 'application/json',
         },
       })
-      
+
       if (!res.ok) {
         // 401 Unauthorized ise session yok demektir
         if (res.status === 401) {
@@ -100,7 +100,7 @@ export default function BookDetailPage() {
         }
         throw new Error(`HTTP error! status: ${res.status}`)
       }
-      
+
       const data = await res.json()
       const bookInList = data.some((item: any) => item.book.id === bookId)
       setIsInReadingList(bookInList)
@@ -117,14 +117,14 @@ export default function BookDetailPage() {
           'Content-Type': 'application/json',
         },
       })
-      
+
       if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`)
       }
-      
+
       const data = await res.json()
       setReviews(data)
-      
+
       // Check if user has already reviewed
       if (session?.user?.id) {
         const userRev = data.find((r: Review) => r.user.id === session.user.id)
@@ -145,11 +145,11 @@ export default function BookDetailPage() {
           'Content-Type': 'application/json',
         },
       })
-      
+
       if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`)
       }
-      
+
       const data = await res.json()
       setBook(data)
     } catch (error) {
@@ -237,7 +237,7 @@ export default function BookDetailPage() {
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!session) {
       router.push('/auth/signin')
       return
@@ -294,8 +294,8 @@ export default function BookDetailPage() {
 
   const formatDate = (dateString: Date | null) => {
     if (!dateString) return ''
-    return new Intl.DateTimeFormat('tr-TR', { 
-      day: 'numeric', 
+    return new Intl.DateTimeFormat('tr-TR', {
+      day: 'numeric',
       month: 'long',
       year: 'numeric'
     }).format(new Date(dateString))
@@ -344,7 +344,7 @@ export default function BookDetailPage() {
   const isBorrowedByCurrentUser = session?.user?.id === book.borrowedBy
   const daysRemaining = getDaysRemaining(book.dueDate)
   const isOverdue = daysRemaining < 0
-  
+
   const averageRating = reviews.length > 0
     ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
     : 0
@@ -388,7 +388,7 @@ export default function BookDetailPage() {
           <div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-3">{book.title}</h1>
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-3 sm:mb-4">{book.author}</p>
-            
+
             {book.genre && (
               <span className="inline-block bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium">
                 {book.genre}
@@ -397,11 +397,10 @@ export default function BookDetailPage() {
           </div>
 
           {/* Status Card */}
-          <Card className={`border-2 ${
-            book.available 
-              ? 'border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/20' 
+          <Card className={`border-2 ${book.available
+              ? 'border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/20'
               : 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/20'
-          }`}>
+            }`}>
             <CardContent className="p-4 sm:p-6">
               <div className="flex items-center gap-2 sm:gap-3">
                 {book.available ? (
@@ -421,12 +420,11 @@ export default function BookDetailPage() {
                         <>
                           <p className="text-xs sm:text-sm text-muted-foreground">Sizde ödünçte</p>
                           {book.dueDate && (
-                            <p className={`text-xs font-medium mt-1 ${
-                              isOverdue ? 'text-red-600' : 'text-amber-600'
-                            }`}>
+                            <p className={`text-xs font-medium mt-1 ${isOverdue ? 'text-red-600' : 'text-amber-600'
+                              }`}>
                               <Clock className="h-3 w-3 inline mr-1" />
-                              {isOverdue 
-                                ? `${Math.abs(daysRemaining)} gün gecikti!` 
+                              {isOverdue
+                                ? `${Math.abs(daysRemaining)} gün gecikti!`
                                 : `İade tarihi: ${formatDate(book.dueDate)} (${daysRemaining} gün kaldı)`
                               }
                             </p>
@@ -445,8 +443,8 @@ export default function BookDetailPage() {
           {/* Actions */}
           <div className="flex flex-col gap-2 sm:gap-3">
             {book.available ? (
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 className="w-full h-11 sm:h-12 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-sm sm:text-base"
                 onClick={handleBorrow}
                 disabled={borrowing || !session}
@@ -455,8 +453,8 @@ export default function BookDetailPage() {
                 {borrowing ? 'Ödünç Alınıyor...' : 'Ödünç Al'}
               </Button>
             ) : isBorrowedByCurrentUser ? (
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 className="w-full h-11 sm:h-12 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-sm sm:text-base"
                 onClick={handleReturn}
                 disabled={returning}
@@ -471,8 +469,8 @@ export default function BookDetailPage() {
               </Button>
             )}
 
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               variant={isInReadingList ? "default" : "outline"}
               className={`w-full h-11 sm:h-12 text-sm sm:text-base ${isInReadingList ? 'bg-green-600 hover:bg-green-700 text-white' : ''}`}
               onClick={handleAddToReadingList}
@@ -558,7 +556,7 @@ export default function BookDetailPage() {
                     <div className="flex gap-0.5 sm:gap-1 mb-1">
                       {[1, 2, 3, 4, 5].map((star) => {
                         const difference = averageRating - (star - 1)
-                        
+
                         return (
                           <div key={star} className="relative h-4 w-4 sm:h-5 sm:w-5">
                             {difference >= 1 ? (
@@ -621,11 +619,10 @@ export default function BookDetailPage() {
                           className="focus:outline-none transition-transform hover:scale-110 active:scale-95"
                         >
                           <Star
-                            className={`h-7 w-7 sm:h-8 sm:w-8 ${
-                              star <= (hoverRating || rating)
+                            className={`h-7 w-7 sm:h-8 sm:w-8 ${star <= (hoverRating || rating)
                                 ? 'fill-amber-400 text-amber-400'
                                 : 'text-gray-300 dark:text-gray-600'
-                            }`}
+                              }`}
                           />
                         </button>
                       ))}
@@ -643,8 +640,8 @@ export default function BookDetailPage() {
                     />
                   </div>
                   <div className="flex gap-2">
-                    <Button 
-                      type="submit" 
+                    <Button
+                      type="submit"
                       disabled={submitting || rating === 0}
                       className="bg-amber-600 hover:bg-amber-700 text-white text-sm sm:text-base h-9 sm:h-10"
                     >
@@ -710,11 +707,10 @@ export default function BookDetailPage() {
                   {[1, 2, 3, 4, 5].map((star) => (
                     <Star
                       key={star}
-                      className={`h-4 w-4 sm:h-5 sm:w-5 ${
-                        star <= userReview.rating
+                      className={`h-4 w-4 sm:h-5 sm:w-5 ${star <= userReview.rating
                           ? 'fill-amber-400 text-amber-400'
                           : 'text-gray-300 dark:text-gray-600'
-                      }`}
+                        }`}
                     />
                   ))}
                 </div>
@@ -818,11 +814,10 @@ export default function BookDetailPage() {
                         {[1, 2, 3, 4, 5].map((star) => (
                           <Star
                             key={star}
-                            className={`h-3 w-3 sm:h-4 sm:w-4 ${
-                              star <= review.rating
+                            className={`h-3 w-3 sm:h-4 sm:w-4 ${star <= review.rating
                                 ? 'fill-amber-400 text-amber-400'
                                 : 'text-gray-300 dark:text-gray-600'
-                            }`}
+                              }`}
                           />
                         ))}
                       </div>

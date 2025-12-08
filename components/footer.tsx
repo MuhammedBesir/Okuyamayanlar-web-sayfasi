@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import useSWR from 'swr';
 import { 
   BookOpen, 
   Calendar, 
@@ -22,6 +23,20 @@ import {
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 
+// SWR fetcher function
+const fetcher = (url: string) => fetch(url).then(res => {
+  if (!res.ok) throw new Error('Failed to fetch');
+  return res.json();
+});
+
+// Default stats for fallback
+const defaultStats = {
+  books: 150,
+  members: 45,
+  events: 32,
+  discussions: 89
+};
+
 export default function Footer() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [stats, setStats] = useState({
@@ -30,12 +45,17 @@ export default function Footer() {
     events: 0,
     discussions: 0
   });
-  const [targetStats, setTargetStats] = useState({
-    books: 0,
-    members: 0,
-    events: 0,
-    discussions: 0
+
+  // SWR ile veri çekme - cache ve revalidation otomatik
+  const { data: apiStats } = useSWR('/api/stats', fetcher, {
+    fallbackData: defaultStats,
+    revalidateOnFocus: false,
+    revalidateOnReconnect: true,
+    dedupingInterval: 60000, // 1 dakika cache
+    errorRetryCount: 2,
   });
+
+  const targetStats = apiStats || defaultStats;
 
   // Scroll to top button visibility
   useEffect(() => {
@@ -44,40 +64,6 @@ export default function Footer() {
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Fetch real stats from API
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const response = await fetch('/api/stats');
-        if (response.ok) {
-          const data = await response.json();
-          
-          setTargetStats({
-            books: data.books || 0,
-            members: data.members || 0,
-            events: data.events || 0,
-            discussions: data.discussions || 0
-          });
-        } else {
-          throw new Error('Failed to fetch stats');
-        }
-      } catch (error) {
-        if (process.env.NODE_ENV === 'development') {
-          console.error('Error fetching stats:', error);
-        }
-        // Fallback to default values
-        setTargetStats({
-          books: 150,
-          members: 45,
-          events: 32,
-          discussions: 89
-        });
-      }
-    };
-
-    fetchStats();
   }, []);
 
   // Animated counter effect
