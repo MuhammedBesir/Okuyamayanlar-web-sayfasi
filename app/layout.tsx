@@ -1,5 +1,8 @@
-import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans } from "next/font/google";
+// Literata Google üzerinden Turbopack ile Vercel'de derlenemiyor; projeden sunuluyor.
+import "@fontsource-variable/literata/wght.css";
+import "@fontsource-variable/literata/wght-italic.css";
 import { SessionProvider } from "next-auth/react"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/navbar"
@@ -8,43 +11,41 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import "./globals.css";
 
-const nunito = Nunito({ 
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+const sans = Instrument_Sans({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  preload: true,
-  fallback: ["system-ui", "arial"],
-  adjustFontFallback: true,
+  variable: "--font-sans",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F7F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F1512" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "Okuyamayanlar Kitap Kulübü",
   description: "Kitaplarla birlikte büyüyen bir topluluk. Her ay yeni kitaplar, keyifli sohbetler ve sınırsız eğlence!",
-  metadataBase: new URL(process.env.NEXTAUTH_URL || 'https://okuyamayanlar.com.tr'),
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
-    userScalable: true,
-    viewportFit: "cover"
-  },
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F0E8" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1a1a" }
-  ],
+  metadataBase: new URL(process.env.NEXTAUTH_URL || 'https://okuyamayanlar-web-sayfasi.vercel.app'),
   // Open Graph - Facebook, WhatsApp, LinkedIn vb.
   openGraph: {
     type: 'website',
     locale: 'tr_TR',
-    url: 'https://okuyamayanlar.com.tr',
+    url: 'https://okuyamayanlar-web-sayfasi.vercel.app',
     siteName: 'Okuyamayanlar Kitap Kulübü',
     title: 'Okuyamayanlar Kitap Kulübü',
     description: 'Kitaplarla birlikte büyüyen bir topluluk. Her ay yeni kitaplar, keyifli sohbetler ve sınırsız eğlence!',
     images: [
       {
-        url: '/og-image.jpg', // Bu dosyayı oluşturmanız gerekiyor (1200x630 px önerilir)
-        width: 1200,
-        height: 630,
+        url: '/og-image.jpg',
+        width: 1024,
+        height: 1024,
         alt: 'Okuyamayanlar Kitap Kulübü',
         type: 'image/jpeg',
       },
@@ -88,7 +89,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" suppressHydrationWarning>
-      <body className={nunito.className}>
+      <body className={`${sans.variable} font-sans`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

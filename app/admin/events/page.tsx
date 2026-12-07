@@ -203,7 +203,7 @@ export default function AdminEventsPage() {
                       {/* Image */}
                       <div className="w-full md:w-48 h-32 rounded-lg overflow-hidden bg-gradient-to-br from-primary/10 to-purple-500/10 flex-shrink-0">
                         {event.image ? (
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={event.image}
                             alt={event.title}
                             className="w-full h-full object-cover"
@@ -324,9 +324,9 @@ export default function AdminEventsPage() {
                 <Card className="hover:shadow-lg transition-all opacity-75">
                   <CardContent className="p-4">
                     <div className="flex gap-3">
-                      <div className="w-20 h-20 rounded-lg overflow-hidden bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-800 dark:to-gray-700 flex-shrink-0">
+                      <div className="w-20 h-20 rounded-lg overflow-hidden bg-muted flex-shrink-0">
                         {event.image ? (
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={event.image}
                             alt={event.title}
                             className="w-full h-full object-cover opacity-60"

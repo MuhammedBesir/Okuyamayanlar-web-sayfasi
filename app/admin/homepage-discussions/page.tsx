@@ -103,7 +103,7 @@ export default function HomepageDiscussionsPage() {
 
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold mb-2 text-foreground">
               Ana Sayfa Tartışmaları
             </h1>
             <p className="text-muted-foreground">
@@ -147,7 +147,7 @@ export default function HomepageDiscussionsPage() {
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-4 flex-1">
-                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-bold flex-shrink-0">
+                      <div className="w-12 h-12 rounded-lg bg-destructive flex items-center justify-center text-white font-bold flex-shrink-0">
                         <MessageCircle className="h-6 w-6" />
                       </div>
 
@@ -231,7 +231,7 @@ export default function HomepageDiscussionsPage() {
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-4 flex-1">
-                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center text-white font-bold flex-shrink-0">
+                      <div className="w-12 h-12 rounded-lg bg-gray-500 flex items-center justify-center text-white font-bold flex-shrink-0">
                         <MessageCircle className="h-6 w-6" />
                       </div>
 
@@ -273,7 +273,7 @@ export default function HomepageDiscussionsPage() {
                       <Button
                         size="sm"
                         variant="default"
-                        className="bg-gradient-to-r from-orange-500 to-red-600"
+                        className="bg-destructive"
                         onClick={() => toggleFeatured(topic.id, topic.featured)}
                         disabled={updatingId === topic.id}
                       >

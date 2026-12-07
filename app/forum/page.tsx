@@ -376,7 +376,7 @@ export default function ForumPage() {
                     <div className="flex items-start gap-2 md:gap-4">
                       <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-700 dark:text-gray-300 font-bold text-sm md:text-lg flex-shrink-0">
                         {topic.user.image ? (
-                          <img src={topic.user.image} alt={topic.user.name || "User"} className="w-full h-full rounded-full object-cover" />
+                          <img loading="lazy" decoding="async" src={topic.user.image} alt={topic.user.name || "User"} className="w-full h-full rounded-full object-cover" />
                         ) : (
                           topic.user.name?.charAt(0) || "?"
                         )}
@@ -417,7 +417,7 @@ export default function ForumPage() {
                         {/* Image */}
                         {topic.image && (
                           <div className="mt-2 md:mt-3 rounded-lg overflow-hidden max-w-[150px] md:max-w-xs">
-                            <img 
+                            <img loading="lazy" decoding="async" 
                               src={topic.image} 
                               alt="Topic" 
                               className="w-full h-20 md:h-32 object-cover group-hover:scale-105 transition-transform duration-300"

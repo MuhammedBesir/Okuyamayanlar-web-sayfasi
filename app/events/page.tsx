@@ -241,7 +241,7 @@ export default function EventsPage() {
                 <div className="flex flex-col flex-1">
                 <div className="aspect-[16/10] relative overflow-hidden bg-gray-50 dark:bg-gray-800">
                   {event.image ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={event.image}
                       alt={event.title}
                       className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700"

@@ -385,7 +385,7 @@ export default function EventDetailPage() {
   const hasUserCommented = event.comments.some(comment => comment.user.id === session?.user?.id)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#F5F0E8] to-[#E8DED0] dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen bg-background">
       <div className="container py-4 sm:py-8 px-3 sm:px-4 max-w-6xl">
         {/* Back Button */}
         <Button variant="ghost" className="mb-4 sm:mb-6 -ml-2 sm:ml-0" asChild>
@@ -705,19 +705,19 @@ export default function EventDetailPage() {
                                   {/* Avatar with Image */}
                                   <div className="relative flex-shrink-0">
                                     {comment.user.image ? (
-                                      <img 
+                                      <img loading="lazy" decoding="async" 
                                         src={comment.user.image} 
                                         alt={comment.user.name || "User"} 
                                         className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-primary/30"
                                       />
                                     ) : (
-                                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center text-white font-bold text-lg sm:text-xl border-2 border-primary/30">
+                                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-primary hover:bg-primary/90 flex items-center justify-center text-primary-foreground font-bold text-lg sm:text-xl border-2 border-primary/30">
                                         {comment.user.name?.charAt(0) || '?'}
                                       </div>
                                     )}
                                     {/* Level Badge */}
                                     {comment.user.level && (
-                                      <div className="absolute -bottom-1 -right-1 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-full w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center text-xs font-bold border-2 border-background shadow-lg">
+                                      <div className="absolute -bottom-1 -right-1 bg-primary text-primary-foreground rounded-full w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center text-xs font-bold border-2 border-background shadow-lg">
                                         {comment.user.level}
                                       </div>
                                     )}
@@ -726,7 +726,7 @@ export default function EventDetailPage() {
                                     <div className="flex items-center gap-2 flex-wrap">
                                       <p className="font-semibold text-sm sm:text-base truncate">{comment.user.name}</p>
                                       {comment.user.level && (
-                                        <div className="flex items-center gap-1 bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 px-2 py-0.5 rounded-full">
+                                        <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full">
                                           <Trophy className="h-3 w-3 text-amber-600 dark:text-amber-400" />
                                           <span className="text-xs font-bold text-amber-700 dark:text-amber-300">Seviye {comment.user.level}</span>
                                         </div>
@@ -971,7 +971,7 @@ export default function EventDetailPage() {
           <div className="space-y-4 sm:space-y-6">
             {/* Katıl Butonu */}
             {canJoin && (
-              <Card className="border-primary/50 bg-gradient-to-br from-primary/5 to-primary/10 sticky top-4">
+              <Card className="border-primary/50 bg-primary hover:bg-primary/90 sticky top-4">
                 <CardContent className="pt-4 sm:pt-6">
                   <Button
                     onClick={handleRSVP}
@@ -979,7 +979,7 @@ export default function EventDetailPage() {
                     className={`w-full h-11 sm:h-12 text-base sm:text-lg font-semibold touch-manipulation ${
                       isUserRSVP
                         ? 'bg-red-500 hover:bg-red-600'
-                        : 'bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90'
+                        : 'bg-primary hover:bg-primary/90'
                     }`}
                   >
                     {rsvpLoading ? (
@@ -1066,7 +1066,7 @@ export default function EventDetailPage() {
 
             {/* Katılımcı Listesi */}
             {event.rsvps && event.rsvps.length > 0 && (
-              <Card className="border-amber-200 dark:border-amber-800 bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20">
+              <Card className="border-amber-200 dark:border-amber-800 bg-muted">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
                     <Users className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600 dark:text-amber-500" />
@@ -1081,7 +1081,7 @@ export default function EventDetailPage() {
                         className="flex items-center gap-2 sm:gap-3 bg-white dark:bg-gray-900 rounded-lg p-2 sm:p-3 border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-700 transition-colors"
                       >
                         {rsvp.user.image ? (
-                          <img 
+                          <img loading="lazy" decoding="async" 
                             src={rsvp.user.image} 
                             alt={rsvp.user.name || "User"} 
                             className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover border-2 border-amber-200 dark:border-amber-800 flex-shrink-0"

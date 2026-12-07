@@ -445,7 +445,7 @@ export default function BookDetailPage() {
             {book.available ? (
               <Button
                 size="lg"
-                className="w-full h-11 sm:h-12 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-sm sm:text-base"
+                className="w-full h-11 sm:h-12 bg-primary text-sm sm:text-base"
                 onClick={handleBorrow}
                 disabled={borrowing || !session}
               >
@@ -455,7 +455,7 @@ export default function BookDetailPage() {
             ) : isBorrowedByCurrentUser ? (
               <Button
                 size="lg"
-                className="w-full h-11 sm:h-12 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-sm sm:text-base"
+                className="w-full h-11 sm:h-12 bg-primary text-sm sm:text-base"
                 onClick={handleReturn}
                 disabled={returning}
               >
@@ -546,7 +546,7 @@ export default function BookDetailPage() {
 
           {/* Reviews Summary */}
           {reviews.length > 0 && (
-            <Card className="border-amber-200 dark:border-amber-800 bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20">
+            <Card className="border-amber-200 dark:border-amber-800 bg-muted">
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-center gap-3 sm:gap-4">
                   <div className="text-center">
@@ -561,13 +561,13 @@ export default function BookDetailPage() {
                           <div key={star} className="relative h-4 w-4 sm:h-5 sm:w-5">
                             {difference >= 1 ? (
                               // Tam yıldız
-                              <Star className="h-full w-full fill-amber-400 text-amber-400" />
+                              <Star className="h-full w-full fill-orange-400 text-orange-400" />
                             ) : difference > 0 ? (
                               // Kısmi yıldız
                               <>
                                 <Star className="h-full w-full text-gray-300 dark:text-gray-600 fill-gray-300 dark:fill-gray-600 absolute" />
                                 <div className="overflow-hidden absolute inset-0" style={{ width: `${difference * 100}%` }}>
-                                  <Star className="h-full w-full fill-amber-400 text-amber-400" />
+                                  <Star className="h-full w-full fill-orange-400 text-orange-400" />
                                 </div>
                               </>
                             ) : (
@@ -620,7 +620,7 @@ export default function BookDetailPage() {
                         >
                           <Star
                             className={`h-7 w-7 sm:h-8 sm:w-8 ${star <= (hoverRating || rating)
-                                ? 'fill-amber-400 text-amber-400'
+                                ? 'fill-orange-400 text-orange-400'
                                 : 'text-gray-300 dark:text-gray-600'
                               }`}
                           />
@@ -669,7 +669,7 @@ export default function BookDetailPage() {
 
           {/* User's Own Review Display */}
           {session && userReview && !isEditing && (
-            <Card className="border-amber-200 dark:border-amber-800 bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20">
+            <Card className="border-amber-200 dark:border-amber-800 bg-muted">
               <CardHeader className="p-4 sm:p-6">
                 <CardTitle className="flex items-center justify-between flex-wrap gap-2">
                   <span className="flex items-center gap-2 text-base sm:text-lg">
@@ -708,7 +708,7 @@ export default function BookDetailPage() {
                     <Star
                       key={star}
                       className={`h-4 w-4 sm:h-5 sm:w-5 ${star <= userReview.rating
-                          ? 'fill-amber-400 text-amber-400'
+                          ? 'fill-orange-400 text-orange-400'
                           : 'text-gray-300 dark:text-gray-600'
                         }`}
                     />
@@ -774,7 +774,7 @@ export default function BookDetailPage() {
                       <div className="flex items-start justify-between mb-2 gap-2">
                         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                           {review.user.image ? (
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={review.user.image}
                               alt={review.user.name || "User"}
                               className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover flex-shrink-0"
@@ -815,7 +815,7 @@ export default function BookDetailPage() {
                           <Star
                             key={star}
                             className={`h-3 w-3 sm:h-4 sm:w-4 ${star <= review.rating
-                                ? 'fill-amber-400 text-amber-400'
+                                ? 'fill-orange-400 text-orange-400'
                                 : 'text-gray-300 dark:text-gray-600'
                               }`}
                           />

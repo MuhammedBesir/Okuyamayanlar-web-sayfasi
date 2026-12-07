@@ -201,7 +201,7 @@ export function Navbar() {
   }, [notificationOpen])
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 min-h-[4rem]">
+    <nav className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75 min-h-[4rem]">
       <div className="container flex h-16 items-center px-4">
         {/* Mobile Menu Button */}
         <Button
@@ -216,7 +216,7 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2 mr-4 md:mr-8">
           <BookOpen className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg md:text-xl">Okuyamayanlar</span>
+          <span className="font-serif font-semibold text-xl md:text-2xl tracking-tight">Okuyamayanlar</span>
         </Link>
 
         {/* Desktop Nav Items */}
@@ -225,10 +225,11 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                pathname === item.href
-                  ? "text-foreground"
-                  : "text-foreground/60"
+              aria-current={pathname === item.href ? "page" : undefined}
+              className={`relative py-1 text-sm font-medium transition-colors hover:text-foreground after:absolute after:inset-x-0 after:-bottom-[1.3rem] after:h-0.5 after:rounded-full ${
+                pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+                  ? "text-foreground after:bg-gilt"
+                  : "text-foreground/80 after:bg-transparent"
               }`}
             >
               {item.label}

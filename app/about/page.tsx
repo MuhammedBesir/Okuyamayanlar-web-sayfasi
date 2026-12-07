@@ -63,7 +63,7 @@ export default function AboutPage() {
             2022&apos;den beri faaliyet gösteriyoruz
           </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 md:mb-6 bg-gradient-to-r from-gray-900 to-gray-600 dark:from-gray-100 dark:to-gray-400 bg-clip-text text-transparent px-4">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 md:mb-6 text-foreground px-4">
           Okuyamayanlar Kitap Kulübü
         </h1>
         <p className="text-sm sm:text-base md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed px-4">
@@ -108,7 +108,7 @@ export default function AboutPage() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.2 }}
-        className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border border-amber-200 dark:border-amber-900 rounded-xl md:rounded-2xl p-4 sm:p-6 md:p-10 mb-10 sm:mb-12 md:mb-20"
+        className="bg-muted border border-amber-200 dark:border-amber-900 rounded-xl md:rounded-2xl p-4 sm:p-6 md:p-10 mb-10 sm:mb-12 md:mb-20"
       >
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-8 text-center">
           <div>
@@ -160,7 +160,7 @@ export default function AboutPage() {
               {/* Content */}
               <div className="bg-card hover:bg-accent/50 transition-colors rounded-lg sm:rounded-xl p-3 sm:p-4 md:p-6 shadow-md border-2 hover:border-amber-200 dark:hover:border-amber-800 hover:shadow-xl transition-all">
                 <div className="flex items-start gap-2 sm:gap-3 md:gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-950 dark:to-amber-900 flex items-center justify-center shadow-sm">
+                  <div className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl bg-muted flex items-center justify-center shadow-sm">
                     <event.icon className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-amber-600 dark:text-amber-400" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -264,7 +264,7 @@ export default function AboutPage() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 rounded-lg sm:rounded-xl md:rounded-2xl p-5 sm:p-8 md:p-12 border border-amber-200 dark:border-amber-900"
+          className="text-center max-w-3xl mx-auto bg-muted rounded-lg sm:rounded-xl md:rounded-2xl p-5 sm:p-8 md:p-12 border border-amber-200 dark:border-amber-900"
         >
           <Sparkles className="h-7 w-7 sm:h-10 sm:w-10 md:h-12 md:w-12 mx-auto mb-2 sm:mb-3 md:mb-4 text-amber-600 dark:text-amber-400" />
           <h2 className="text-xl sm:text-2xl md:text-4xl font-bold mb-2 sm:mb-3 md:mb-4">Bize Katılın!</h2>

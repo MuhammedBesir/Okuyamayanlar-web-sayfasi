@@ -1,118 +1,15 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
-import { useRouter } from "next/navigation"
-import { ArrowRight, BookOpen, Calendar, Users, Quote, Star, Award, TrendingUp, MessageCircle, Eye } from "lucide-react"
+import { ArrowRight, BookOpen, BookmarkPlus, Calendar, Check, Share2, Users, Star, MessageCircle, Eye } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { useEffect, useState } from "react"
 import { useSession } from "next-auth/react"
 import { useToast } from "@/components/ui/use-toast"
 
-const featuredBooks = [
-  {
-    id: "1",
-    title: "Kürk Mantolu Madonna",
-    author: "Sabahattin Ali",
-    coverImage: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400",
-    description: "Türk edebiyatının걸작lerinden. Raif Efendi'nin Maria Puder'e olan aşkı ve trajik sonu.",
-    genre: "Roman",
-    pages: 176,
-  },
-  {
-    id: "2",
-    title: "İnce Memed",
-    author: "Yaşar Kemal",
-    coverImage: "https://images.unsplash.com/photo-1495640452828-3df6795cf331?w=400",
-    description: "Çukurova'nın acı gerçeklerini anlatan destansı bir roman. Memed'in özgürlük mücadelesi.",
-    genre: "Epik Roman",
-    pages: 432,
-  },
-  {
-    id: "3",
-    title: "Tutunamayanlar",
-    author: "Oğuz Atay",
-    coverImage: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400",
-    description: "Modern Türk edebiyatının başyapıtı. Selim'in iç dünyasına yolculuk.",
-    genre: "Felsefi Roman",
-    pages: 724,
-  },
-  {
-    id: "4",
-    title: "Saatleri Ayarlama Enstitüsü",
-    author: "Ahmet Hamdi Tanpınar",
-    coverImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
-    description: "Doğu-Batı çatışmasını mizahi bir dille işleyen걸작 eser.",
-    genre: "Mizahi Roman",
-    pages: 408,
-  },
-  {
-    id: "5",
-    title: "Beyaz Kale",
-    author: "Orhan Pamuk",
-    coverImage: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400",
-    description: "Kimlik, ikiz benlik ve Doğu-Batı ilişkilerini sorgulayan tarihsel roman.",
-    genre: "Tarihsel Roman",
-    pages: 176,
-  },
-  {
-    id: "6",
-    title: "Şu Çılgın Türkler",
-    author: "Turgut Özakman",
-    coverImage: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400",
-    description: "Çanakkale Savaşı'nın destansı hikayesi. Vatan sevgisi ve kahramanlık.",
-    genre: "Tarihsel Roman",
-    pages: 584,
-  },
-]
-
-const upcomingEvents = [
-  {
-    id: "1",
-    title: "Yaşar Kemal Kitap Kulübü",
-    date: "25 Ekim 2025",
-    location: "Online - Zoom",
-    attendees: 18,
-    maxAttendees: 30,
-    description: "Bu ay İnce Memed'i tartışıyoruz. Çukurova'nın destanını birlikte okuyalım.",
-  },
-  {
-    id: "2",
-    title: "Orhan Pamuk Söyleşisi",
-    date: "1 Kasım 2025",
-    location: "Merkez Kütüphane - Konferans Salonu",
-    attendees: 42,
-    maxAttendees: 50,
-    description: "Nobel ödüllü yazarımız eserlerini ve yazma sürecini anlatacak.",
-  },
-  {
-    id: "3",
-    title: "Türk Şiiri Gecesi",
-    date: "5 Kasım 2025",
-    location: "Kitap Kafe - Bahçe",
-    attendees: 15,
-    maxAttendees: 25,
-    description: "Nazım Hikmet, Orhan Veli, Cahit Sıtkı şiirleri ile dolu bir akşam.",
-  },
-]
-
-const bookQuotes = [
-  {
-    text: "İnsan sevdiğini koruyabildiği müddetçe mutludur.",
-    author: "Sabahattin Ali",
-    book: "Kürk Mantolu Madonna",
-  },
-  {
-    text: "Çocuklar acıkmıştı. Analar ağlıyordu. Babalar sustular.",
-    author: "Yaşar Kemal",
-    book: "İnce Memed",
-  },
-]
-
 export default function HomePage() {
-  const router = useRouter()
   const { data: session, status } = useSession()
   const { toast } = useToast()
   const [activeDiscussions, setActiveDiscussions] = useState<any[]>([])
@@ -319,229 +216,159 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section - Sadece giriş yapmamış kullanıcılara göster */}
+      {/* Giriş: yalnızca misafirlere */}
       {!session && (
-      <section className="relative py-12 sm:py-16 md:py-24 lg:py-32 xl:py-48 bg-gradient-to-br from-[#F5F0E8] to-[#E8DED0] dark:from-gray-900 dark:to-gray-950 overflow-hidden">
-        <div className="absolute top-10 left-10 w-32 h-32 bg-amber-200/20 dark:bg-amber-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-10 w-40 h-40 bg-orange-200/20 dark:bg-orange-500/10 rounded-full blur-3xl" />
-        
-        <div className="container px-4 sm:px-6 md:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="mx-auto max-w-5xl text-center"
-          >
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black tracking-tight mb-4 sm:mb-5 md:mb-6 lg:mb-8 leading-[1.15] sm:leading-tight text-gray-900 dark:text-gray-100 px-2">
-              Kitaplarla Birlikte{" "}
-              <span className="text-[#E67350] dark:text-[#FF8A65]">Büyüyen</span>{" "}
-              Bir Topluluk
-            </h1>
-            
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl text-gray-700 dark:text-gray-300 mb-6 sm:mb-7 md:mb-10 lg:mb-12 max-w-3xl mx-auto leading-relaxed font-medium px-4">
-              Her ay yeni kitaplar, keyifli sohbetler ve sınırsız eğlence. Katılmak için tek bir tıklama yeterli!
-            </p>
-            
-            <div className="flex justify-center px-4">
-              <Button 
-                size="lg" 
-                className="bg-[#6B5544] hover:bg-[#5a4638] dark:bg-[#FF8A65] dark:hover:bg-[#FF7043] text-white text-sm sm:text-base md:text-lg h-12 sm:h-13 md:h-14 px-8 sm:px-10 md:px-12 rounded-xl shadow-xl font-bold transition-all w-full sm:w-auto max-w-sm" 
-                asChild
-              >
-                <Link href="/events">
-                  <Calendar className="mr-2 h-5 w-5 sm:h-5 sm:w-5 md:h-6 md:w-6" />
-                  Hemen Keşfet
-                </Link>
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-      )}
-
-      {/* Bu Ayın Seçimi - Görseldeki gibi */}
-      {!loadingFeaturedBook && bookOfTheMonth && (
-      <section className="py-10 sm:py-12 md:py-16 lg:py-20 bg-gradient-to-br from-[#FFFAF7] to-[#FFF3ED] dark:from-gray-900 dark:to-gray-950">
-        <div className="container px-4 sm:px-6 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-6xl mx-auto"
-          >
-            {/* Badge */}
-            <div className="mb-5 sm:mb-6 md:mb-8 text-center sm:text-left">
-              <div className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full font-semibold shadow-lg text-xs sm:text-sm md:text-base">
-                {bookOfTheMonth.badge || '⭐ Bu Ayın Seçimi'}
+        <section className="border-b border-border bg-background">
+          <div className="container px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-28">
+            <div className="max-w-6xl mx-auto">
+              <p className="font-serif italic text-lg sm:text-xl text-muted-foreground">
+                Bir kitap kulübü
+              </p>
+              <h1 className="mt-2 font-serif font-semibold tracking-tight text-[clamp(3rem,11vw,7.5rem)] leading-[0.92] text-foreground">
+                Okuyamayanlar
+              </h1>
+              <div className="mt-6 h-1 w-24 rounded-full bg-gilt" aria-hidden="true" />
+              <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-muted-foreground">
+                Her ay birlikte bir kitap okuyor, sonra buluşup konuşuyoruz. Forumda tartışıyor,
+                kulüp kütüphanesinden kitap ödünç alıyoruz.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Button size="lg" className="h-12 px-7 text-base font-semibold" asChild>
+                  <Link href="/events">
+                    <Calendar className="mr-2 h-5 w-5" />
+                    Etkinliklere göz at
+                  </Link>
+                </Button>
+                <Button size="lg" variant="outline" className="h-12 px-7 text-base font-semibold" asChild>
+                  <Link href="/auth/signup">Üye ol</Link>
+                </Button>
               </div>
             </div>
+          </div>
+        </section>
+      )}
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-6 sm:gap-8 md:gap-10 items-start">
-              {/* Sol: Kitap Görseli */}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="md:col-span-2"
+      {/* Bu ayın kitabı */}
+      {loadingFeaturedBook && (
+        <section className="bg-amber-800 dark:bg-amber-950" aria-busy="true">
+          <div className="container px-4 sm:px-6 md:px-8 py-14 md:py-20">
+            <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-[minmax(0,20rem)_1fr] animate-pulse">
+              <div className="aspect-[2/3] w-full max-w-[16rem] mx-auto md:mx-0 rounded-sm bg-white/10" />
+              <div className="space-y-4">
+                <div className="h-4 w-32 rounded bg-white/10" />
+                <div className="h-10 w-3/4 rounded bg-white/10" />
+                <div className="h-5 w-1/3 rounded bg-white/10" />
+                <div className="h-24 w-full rounded bg-white/10" />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+      {!loadingFeaturedBook && bookOfTheMonth && (
+        <section className="bg-amber-800 text-white dark:bg-amber-950">
+          <div className="container px-4 sm:px-6 md:px-8 py-14 md:py-20">
+            <div className="max-w-6xl mx-auto grid gap-10 md:gap-16 md:grid-cols-[minmax(0,20rem)_1fr] items-center">
+              {/* Kapak: cilt gibi */}
+              <Link
+                href={`/library/${bookOfTheMonth.bookId || bookOfTheMonth.id}`}
+                className="group relative mx-auto md:mx-0 block w-full max-w-[16rem] md:max-w-none"
+                aria-label={`${bookOfTheMonth.title} kitabının sayfasına git`}
               >
-                <div 
-                  className="relative aspect-[3/4] max-w-sm mx-auto md:max-w-none rounded-2xl overflow-hidden shadow-2xl group cursor-pointer"
-                  onClick={() => router.push(`/library/${bookOfTheMonth.bookId || bookOfTheMonth.id}`)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      router.push(`/library/${bookOfTheMonth.bookId || bookOfTheMonth.id}`)
-                    }
-                  }}
-                  title={`${bookOfTheMonth.title} kitabına git`}
-                >
+                <div className="relative aspect-[2/3] overflow-hidden rounded-r-md rounded-l-sm shadow-[0_1px_2px_rgba(0,0,0,.2),0_18px_40px_-12px_rgba(15,21,18,.45)] transition-transform duration-300 group-hover:-translate-y-1">
                   <Image
                     src={bookOfTheMonth.coverImage}
-                    alt={bookOfTheMonth.title}
+                    alt={`${bookOfTheMonth.title} kapağı`}
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 768px) 16rem, 20rem"
                     priority
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover"
                   />
-                  {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 dark:bg-gray-900/90 px-6 py-3 rounded-full font-bold text-sm sm:text-base">
-                      📖 Kitaba Git
-                    </div>
-                  </div>
-                  {/* Rating ve Okuyucu overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 sm:p-5 md:p-6">
-                    <div className="flex items-center justify-around gap-2 text-white">
-                      <div className="bg-white/20 backdrop-blur-sm px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl flex-1 text-center">
-                        <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-1">
-                          <Star className="h-4 w-4 sm:h-5 sm:w-5 fill-yellow-400 text-yellow-400" />
-                          <span className="text-xl sm:text-2xl md:text-3xl font-bold">{bookOfTheMonth.rating || 0}</span>
-                        </div>
-                        <div className="text-[10px] sm:text-xs opacity-90 font-medium">Rating</div>
-                      </div>
-                      <div className="bg-white/20 backdrop-blur-sm px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl flex-1 text-center">
-                        <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-1">
-                          <Users className="h-4 w-4 sm:h-5 sm:w-5" />
-                          <span className="text-xl sm:text-2xl md:text-3xl font-bold">{bookOfTheMonth.readers}</span>
-                        </div>
-                        <div className="text-[10px] sm:text-xs opacity-90 font-medium">Okuyucu</div>
-                      </div>
-                    </div>
-                  </div>
+                  {/* Sırt gölgesi */}
+                  <div className="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/35 via-black/10 to-transparent" aria-hidden="true" />
                 </div>
-              </motion.div>
+              </Link>
 
-              {/* Sağ: Kitap Bilgileri */}
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="space-y-4 sm:space-y-5 md:space-y-6 md:col-span-3"
-              >
-                {/* Kategori */}
-                <div className="text-center sm:text-left">
-                  <span className="inline-block text-[#E67350] dark:text-[#FF8A65] font-bold text-xs sm:text-sm bg-[#E67350]/10 dark:bg-[#FF8A65]/20 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full">
-                    {bookOfTheMonth.genre || bookOfTheMonth.category || 'Genel'}
-                  </span>
-                </div>
-
-                {/* Başlık */}
-                <div className="text-center sm:text-left">
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 dark:text-gray-100 mb-2 sm:mb-3 leading-tight">
-                    {bookOfTheMonth.title}
-                  </h2>
-                  <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 font-semibold">
-                    {bookOfTheMonth.author}
-                  </p>
-                </div>
-
-                {/* Yıldızlar ve Değerlendirme */}
-                <div className="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star 
-                      key={i} 
-                      className={`h-5 w-5 sm:h-6 sm:w-6 ${
-                        i < Math.floor(bookOfTheMonth.rating || 0)
-                          ? "fill-yellow-400 text-yellow-400"
-                          : "text-gray-300"
-                      }`}
-                    />
-                  ))}
-                  <span className="text-gray-600 dark:text-gray-400 ml-1 sm:ml-2 text-sm sm:text-base">
-                    ({bookOfTheMonth.reviewCount || 0} değerlendirme)
-                  </span>
-                </div>
-
-                {/* Alıntı Kutusu */}
-                {bookOfTheMonth.quote && (
-                <div className="bg-muted p-4 sm:p-5 md:p-6 rounded-xl border-l-4 border-primary">
-                  <Quote className="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 text-primary mb-2 sm:mb-3" />
-                  <p className="text-muted-foreground italic leading-relaxed text-sm sm:text-base md:text-lg">
-                    &quot;{bookOfTheMonth.quote}&quot;
-                  </p>
-                </div>
-                )}
-
-                {/* Açıklama */}
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm sm:text-base md:text-lg text-center sm:text-left">
-                  {bookOfTheMonth.description}
+              <div className="text-center md:text-left">
+                <p className="font-serif italic text-lg text-gilt">
+                  {bookOfTheMonth.badge?.replace(/^[^\p{L}]+/u, '') || 'Bu ayın kitabı'}
+                </p>
+                <h2 className="mt-2 font-serif font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-white">
+                  {bookOfTheMonth.title}
+                </h2>
+                <p className="mt-3 text-lg sm:text-xl text-white/85">
+                  {bookOfTheMonth.author}
+                  {(bookOfTheMonth.genre || bookOfTheMonth.category) && (
+                    <span>, {bookOfTheMonth.genre || bookOfTheMonth.category}</span>
+                  )}
                 </p>
 
-                {/* Butonlar */}
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
-                  <div className="w-full sm:flex-1">
-                    <Button 
-                      size="lg" 
-                      className={`${
-                        isInReadingList 
-                          ? 'bg-green-600 hover:bg-green-700 dark:bg-green-600 dark:hover:bg-green-700' 
-                          : 'bg-[#6B5544] hover:bg-[#5a4638] dark:bg-[#8D6E63] dark:hover:bg-[#A1887F]'
-                      } text-white font-bold rounded-xl shadow-lg transition-all text-sm sm:text-base h-11 sm:h-12 md:h-13 w-full`}
+                <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 text-sm text-white/85">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Star className="h-4 w-4 fill-gilt text-gilt" aria-hidden="true" />
+                    <span className="font-semibold text-white">{bookOfTheMonth.rating || 0}</span>
+                    <span>({bookOfTheMonth.reviewCount || 0} değerlendirme)</span>
+                  </span>
+                  {typeof bookOfTheMonth.readers === 'number' && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Users className="h-4 w-4" aria-hidden="true" />
+                      <span className="font-semibold text-white">{bookOfTheMonth.readers}</span> okuyucu
+                    </span>
+                  )}
+                </div>
+
+                {bookOfTheMonth.quote && (
+                  <blockquote className="mt-8 border-l-2 border-gilt pl-5 text-left font-serif italic text-xl sm:text-2xl leading-snug text-white max-w-2xl mx-auto md:mx-0">
+                    “{bookOfTheMonth.quote}”
+                  </blockquote>
+                )}
+
+                {bookOfTheMonth.description && (
+                  <p className="mt-6 max-w-2xl mx-auto md:mx-0 text-left text-base sm:text-lg leading-relaxed text-white/85 line-clamp-4">
+                    {bookOfTheMonth.description}
+                  </p>
+                )}
+
+                <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                  {session?.user ? (
+                    <Button
+                      size="lg"
+                      className={`h-12 px-7 text-base font-semibold ${isInReadingList ? "border border-white/50 bg-transparent text-white hover:bg-white/10" : "bg-gilt text-gray-950 hover:bg-gilt/90"}`}
                       onClick={handleAddToReadingList}
-                      disabled={addingToList || !session?.user}
+                      disabled={addingToList}
                     >
-                      {addingToList 
-                        ? '⏳ İşleniyor...' 
-                        : isInReadingList 
-                          ? '✅ Okuma Listemde (Çıkarmak için tıkla)' 
-                          : '📕 Okuma Listeme Ekle'
-                      }
+                      {isInReadingList ? <Check className="mr-2 h-5 w-5" /> : <BookmarkPlus className="mr-2 h-5 w-5" />}
+                      {addingToList ? 'Kaydediliyor…' : isInReadingList ? 'Okuma listende (çıkar)' : 'Okuma listeme ekle'}
                     </Button>
-                  </div>
-                  <Button 
-                    size="lg" 
-                    variant="outline" 
-                    className="border-2 border-[#E67350] text-[#E67350] hover:bg-[#E67350]/10 dark:border-[#FF8A65] dark:text-[#FF8A65] dark:hover:bg-[#FF8A65]/10 font-bold rounded-xl transition-all text-sm sm:text-base h-11 sm:h-12 md:h-13 w-full sm:w-auto sm:px-8" 
-                    onClick={handleShare}
-                  >
-                    🔗 Paylaş
+                  ) : (
+                    <Button size="lg" className="h-12 px-7 text-base font-semibold bg-gilt text-gray-950 hover:bg-gilt/90" asChild>
+                      <Link href={`/library/${bookOfTheMonth.bookId || bookOfTheMonth.id}`}>
+                        <BookOpen className="mr-2 h-5 w-5" />
+                        Kitabı incele
+                      </Link>
+                    </Button>
+                  )}
+                  <Button size="lg" variant="outline" className="h-12 px-7 text-base font-semibold border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={handleShare}>
+                    <Share2 className="mr-2 h-5 w-5" />
+                    Paylaş
                   </Button>
                 </div>
-              </motion.div>
+              </div>
             </div>
-          </motion.div>
-        </div>
-      </section>
+          </div>
+        </section>
       )}
 
       {/* Active Discussions Section */}
-      <section className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-[#FFFAF7] via-[#FFF7F2] to-[#FFF3ED] dark:from-gray-900 dark:via-gray-925 dark:to-gray-950">
+      <section className="py-12 sm:py-16 md:py-20 bg-background">
         <div className="container px-3 sm:px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-8 sm:mb-10 md:mb-12"
-          >
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-black mb-3 sm:mb-4 text-[#E67350] dark:text-[#FF8A65]" style={{ fontFamily: "'Poppins', 'Inter', sans-serif" }}>
-              🔥 Aktif Tartışmalar
+          <div className="max-w-6xl mx-auto mb-8 sm:mb-10">
+            <h2 className="font-serif font-semibold text-3xl sm:text-4xl md:text-5xl mb-3 text-foreground">
+              Forumda bu hafta
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-medium px-4">
-              Topluluğumuzun en çok konuştuğu konular ve kitaplar
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
+              Üyelerin en çok konuştuğu başlıklar
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-6xl mx-auto">
             {loadingDiscussions ? (
@@ -578,16 +405,11 @@ export default function HomePage() {
                 }
 
                 return (
-                  <motion.div
-                    key={discussion.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                  >
-                    <Card className="group overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 hover:border-[#FF9B7A] dark:hover:border-[#E67350] bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm h-full flex flex-col">
+                  <div key={discussion.id}>
+                    <Card className="group overflow-hidden transition-colors duration-200 border hover:border-primary/50 bg-card h-full flex flex-col">
                       <CardHeader className="pb-2 sm:pb-3 p-3 sm:p-4 md:p-6">
                         <div className="flex items-start justify-between mb-2 gap-2">
-                          <span className="inline-block px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-bold rounded-full bg-[#E67350] dark:bg-[#D96544] text-white flex-shrink-0">
+                          <span className="inline-block px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-bold rounded-full bg-primary dark:bg-primary text-primary-foreground flex-shrink-0">
                             {discussion.category}
                           </span>
                           <div className="flex items-center gap-0.5 sm:gap-1 text-xs text-gray-500 dark:text-gray-400">
@@ -595,11 +417,11 @@ export default function HomePage() {
                             <span className="font-semibold">{replyCount}</span>
                           </div>
                         </div>
-                        <CardTitle className="line-clamp-2 text-sm sm:text-base md:text-lg leading-tight text-gray-900 dark:text-gray-100 group-hover:text-[#E67350] dark:group-hover:text-[#FF8A65] transition-colors" style={{ fontFamily: "'Poppins', 'Inter', sans-serif" }}>
+                        <CardTitle className="line-clamp-2 text-sm sm:text-base md:text-lg leading-tight text-gray-900 dark:text-gray-100 group-hover:text-primary dark:group-hover:text-primary transition-colors">
                           {discussion.title}
                         </CardTitle>
                         {discussion.pinned && (
-                          <div className="flex items-center gap-1 text-[10px] sm:text-xs text-[#E67350] dark:text-[#FF9B7A] mt-1">
+                          <div className="flex items-center gap-1 text-[10px] sm:text-xs text-primary dark:text-primary mt-1">
                             <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-current" />
                             <span>Sabitlenmiş</span>
                           </div>
@@ -611,7 +433,7 @@ export default function HomePage() {
                         </p>
                         <div className="flex items-center justify-between text-[10px] sm:text-xs">
                           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-[#E67350] to-[#D96544] flex items-center justify-center text-white text-[10px] sm:text-xs font-bold flex-shrink-0">
+                            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-primary hover:bg-primary/90 flex items-center justify-center text-primary-foreground text-[10px] sm:text-xs font-bold flex-shrink-0">
                               {discussion.user?.name?.charAt(0) || "?"}
                             </div>
                             <span className="font-medium text-gray-700 dark:text-gray-300 truncate">
@@ -623,7 +445,7 @@ export default function HomePage() {
                       </CardContent>
                       <CardFooter className="pt-0 p-3 sm:p-4 md:p-6">
                         <Button 
-                          className="w-full h-8 sm:h-9 text-xs sm:text-sm bg-gradient-to-r from-[#E67350] to-[#D96544] hover:from-[#D96544] hover:to-[#CC5638] dark:from-[#FF8A65] dark:to-[#FF7043] dark:hover:from-[#FF7043] dark:hover:to-[#FF5722] font-bold text-white" 
+                          className="w-full h-8 sm:h-9 text-xs sm:text-sm bg-primary hover:bg-primary/90 font-bold text-primary-foreground" 
                           asChild
                         >
                           <Link href={`/forum/${discussion.id}`}>
@@ -632,7 +454,7 @@ export default function HomePage() {
                         </Button>
                       </CardFooter>
                     </Card>
-                  </motion.div>
+                  </div>
                 )
               })
             ) : (
@@ -644,7 +466,7 @@ export default function HomePage() {
           </div>
 
           <div className="text-center mt-8 sm:mt-10 md:mt-12">
-            <Button size="lg" variant="outline" className="border-2 border-[#E67350] text-[#E67350] hover:bg-orange-50 dark:hover:bg-orange-950/30 font-bold text-sm sm:text-base h-10 sm:h-11 md:h-12 px-6 sm:px-8" asChild>
+            <Button size="lg" variant="outline" className="font-semibold text-sm sm:text-base h-10 sm:h-11 md:h-12 px-6 sm:px-8" asChild>
               <Link href="/forum">
                 Tüm Tartışmaları Gör
                 <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
@@ -655,21 +477,16 @@ export default function HomePage() {
       </section>
 
       {/* Past Events Section */}
-      <section className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-[#FFFAF7] to-[#FFF3ED] dark:from-gray-900 dark:to-gray-950">
+      <section className="py-12 sm:py-16 md:py-20 bg-muted/40 border-t border-border">
         <div className="container px-3 sm:px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-8 sm:mb-10 md:mb-12"
-          >
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-black mb-3 sm:mb-4 text-[#6B5544] dark:text-[#A1887F]" style={{ fontFamily: "'Poppins', 'Inter', sans-serif" }}>
-              📅 Geçmiş Etkinliklerimiz
+          <div className="max-w-6xl mx-auto mb-8 sm:mb-10">
+            <h2 className="font-serif font-semibold text-3xl sm:text-4xl md:text-5xl mb-3 text-foreground">
+              Geçmiş buluşmalar
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-medium px-4">
-              Gerçekleştirdiğimiz başarılı etkinlikler ve unutulmaz anlar
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
+              Daha önce bir araya geldiğimiz etkinlikler
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 max-w-6xl mx-auto">
             {loadingEvents ? (
@@ -693,10 +510,7 @@ export default function HomePage() {
 
                 return (
                   <Link href={`/events/${event.id}`} key={event.id} className="block">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                    <div
                       className="group cursor-pointer h-full"
                     >
                     {/* Event Image */}
@@ -718,7 +532,7 @@ export default function HomePage() {
                       </div>
                       {/* Date Badge */}
                       <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl shadow-lg">
-                        <div className="text-xl sm:text-2xl font-black text-[#6B5544] dark:text-[#A1887F]">
+                        <div className="text-xl sm:text-2xl font-black text-primary dark:text-primary">
                           {day}
                         </div>
                         <div className="text-[10px] sm:text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">
@@ -729,7 +543,7 @@ export default function HomePage() {
 
                     {/* Event Info */}
                     <div className="px-1 sm:px-2">
-                      <h3 className="text-base sm:text-lg md:text-xl font-bold mb-2 text-gray-900 dark:text-gray-100 group-hover:text-[#6B5544] dark:group-hover:text-[#A1887F] transition-colors line-clamp-2">
+                      <h3 className="text-base sm:text-lg md:text-xl font-bold mb-2 text-gray-900 dark:text-gray-100 group-hover:text-primary dark:group-hover:text-primary transition-colors line-clamp-2">
                         {event.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-2 mb-2 sm:mb-3">
@@ -780,7 +594,7 @@ export default function HomePage() {
                         </div>
                       )}
                     </div>
-                  </motion.div>
+                  </div>
                   </Link>
                 )
               })
@@ -794,7 +608,7 @@ export default function HomePage() {
 
           {pastEvents.length > 0 && (
             <div className="text-center mt-8 sm:mt-10 md:mt-12">
-              <Button size="lg" variant="outline" className="border-2 border-[#6B5544] text-[#6B5544] hover:bg-[#6B5544]/10 dark:border-[#A1887F] dark:text-[#A1887F] dark:hover:bg-[#A1887F]/10 font-bold transition-all text-sm sm:text-base h-10 sm:h-11 md:h-12 px-6 sm:px-8" asChild>
+              <Button size="lg" variant="outline" className="border-2 border-primary text-primary hover:bg-primary/10 dark:border-primary dark:text-primary dark:hover:bg-primary/10 font-bold transition-all text-sm sm:text-base h-10 sm:h-11 md:h-12 px-6 sm:px-8" asChild>
                 <Link href="/events">
                   Tüm Etkinlikler Sayfasına Git
                   <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />

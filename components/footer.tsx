@@ -14,10 +14,7 @@ import {
   MapPin, 
   Phone,
   ArrowUp,
-  Facebook,
-  Twitter,
   Instagram,
-  Linkedin,
   Send
 } from 'lucide-react';
 import { Button } from './ui/button';
@@ -103,10 +100,7 @@ export default function Footer() {
 
 
   const socialLinks = [
-    { icon: Facebook, href: 'https://www.instagram.com/okuyamayanlar2022/', label: 'Facebook', color: 'hover:text-amber-500' },
-    { icon: Twitter, href: 'https://www.instagram.com/okuyamayanlar2022/', label: 'Twitter', color: 'hover:text-blue-400' },
-    { icon: Instagram, href: 'https://www.instagram.com/okuyamayanlar2022/', label: 'Instagram', color: 'hover:text-pink-500' },
-    { icon: Linkedin, href: 'https://www.instagram.com/okuyamayanlar2022/', label: 'LinkedIn', color: 'hover:text-blue-600' }
+    { icon: Instagram, href: 'https://www.instagram.com/okuyamayanlar2022/', label: 'Instagram', color: 'hover:text-orange-200' },
   ];
 
   const quickLinks = [
@@ -141,17 +135,15 @@ export default function Footer() {
           opacity: showScrollTop ? 1 : 0, 
           scale: showScrollTop ? 1 : 0 
         }}
-        className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 p-3 sm:p-4 bg-gradient-to-br from-amber-500 to-amber-600 text-white rounded-full shadow-2xl hover:shadow-amber-500/50 transition-all duration-300 hover:scale-110 group"
+        className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 p-3 sm:p-4 bg-primary text-primary-foreground rounded-full shadow-lg transition-colors hover:bg-primary/90 group"
       >
         <ArrowUp className="h-5 w-5 sm:h-6 sm:w-6 group-hover:-translate-y-1 transition-transform" />
       </motion.button>
 
       {/* Footer */}
-      <footer className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 border-t-4 border-amber-500 overflow-hidden">
+      <footer className="relative bg-amber-900 dark:bg-gray-950 border-t-4 border-gilt overflow-hidden">
         {/* Decorative Background Elements */}
         <div className="absolute inset-0 opacity-10 dark:opacity-5">
-          <div className="absolute top-20 left-20 w-64 h-64 bg-amber-500 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 right-20 w-96 h-96 bg-amber-600 rounded-full blur-3xl"></div>
         </div>
 
         <div className="container relative z-10 px-3 sm:px-4 py-6 sm:py-8 md:py-12">
@@ -165,12 +157,12 @@ export default function Footer() {
             {/* Brand & About */}
             <motion.div variants={itemVariants}>
               <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4 md:mb-6">
-                <div className="p-2 sm:p-2.5 md:p-3 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl md:rounded-2xl shadow-lg flex-shrink-0">
+                <div className="p-2 sm:p-2.5 md:p-3 bg-gilt rounded-xl md:rounded-2xl shadow-lg flex-shrink-0">
                   <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 md:h-8 md:w-8 text-white" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-base sm:text-lg md:text-2xl font-black text-white truncate">Okuyamayanlar</h3>
-                  <p className="text-[10px] sm:text-xs md:text-sm text-amber-400 font-semibold truncate">Kitap Kulübü</p>
+                  <p className="text-[10px] sm:text-xs md:text-sm text-orange-300 font-semibold truncate">Kitap Kulübü</p>
                 </div>
               </div>
               
@@ -197,7 +189,7 @@ export default function Footer() {
             {/* Quick Links */}
             <motion.div variants={itemVariants}>
               <h3 className="text-sm sm:text-base md:text-xl font-bold mb-3 sm:mb-4 md:mb-6 text-white flex items-center gap-2">
-                <div className="w-1 sm:w-1.5 md:w-2 h-5 sm:h-6 md:h-8 bg-gradient-to-b from-amber-500 to-amber-600 rounded-full"></div>
+                <div className="w-1 sm:w-1.5 md:w-2 h-5 sm:h-6 md:h-8 bg-gilt rounded-full"></div>
                 Keşfet
               </h3>
               <ul className="space-y-2 sm:space-y-2.5 md:space-y-3">
@@ -209,10 +201,10 @@ export default function Footer() {
                   >
                     <Link 
                       href={link.href}
-                      className="flex items-center gap-2 sm:gap-2.5 md:gap-3 text-gray-300 hover:text-amber-400 transition-colors group"
+                      className="flex items-center gap-2 sm:gap-2.5 md:gap-3 text-gray-300 hover:text-orange-300 transition-colors group"
                     >
-                      <div className="p-1 sm:p-1.5 md:p-2 bg-amber-500/10 rounded-lg group-hover:bg-amber-500/20 transition-colors flex-shrink-0">
-                        <link.icon className="h-3 w-3 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-amber-400" />
+                      <div className="p-1 sm:p-1.5 md:p-2 bg-orange-300/10 rounded-lg group-hover:bg-orange-300/20 transition-colors flex-shrink-0">
+                        <link.icon className="h-3 w-3 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-orange-300" />
                       </div>
                       <span className="font-medium text-xs sm:text-sm md:text-base">{link.label}</span>
                     </Link>
@@ -224,20 +216,20 @@ export default function Footer() {
             {/* Contact Info */}
             <motion.div variants={itemVariants}>
               <h3 className="text-sm sm:text-base md:text-xl font-bold mb-3 sm:mb-4 md:mb-6 text-white flex items-center gap-2">
-                <div className="w-1 sm:w-1.5 md:w-2 h-5 sm:h-6 md:h-8 bg-gradient-to-b from-amber-600 to-amber-500 rounded-full"></div>
+                <div className="w-1 sm:w-1.5 md:w-2 h-5 sm:h-6 md:h-8 bg-gilt rounded-full"></div>
                 İletişim
               </h3>
               <div className="space-y-2 sm:space-y-2.5 md:space-y-3">
                 <div className="flex items-start gap-2 text-[10px] sm:text-xs md:text-sm text-gray-400">
-                  <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                  <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-orange-300 flex-shrink-0 mt-0.5" />
                   <span className="break-words">Eskişehir, Türkiye</span>
                 </div>
                 <div className="flex items-start gap-2 text-[10px] sm:text-xs md:text-sm text-gray-400">
-                  <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                  <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-orange-300 flex-shrink-0 mt-0.5" />
                   <span className="break-words">0553 189 83 95</span>
                 </div>
                 <div className="flex items-start gap-2 text-[10px] sm:text-xs md:text-sm text-gray-400">
-                  <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                  <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-orange-300 flex-shrink-0 mt-0.5" />
                   <span className="break-all">okuyamayanlar2022@gmail.com</span>
                 </div>
               </div>
@@ -246,21 +238,21 @@ export default function Footer() {
             {/* Live Stats - Hidden on mobile, shown on desktop */}
             <motion.div variants={itemVariants} className="hidden lg:block">
               <h3 className="text-base md:text-xl font-bold mb-4 md:mb-6 text-white flex items-center gap-2">
-                <div className="w-1.5 md:w-2 h-6 md:h-8 bg-gradient-to-b from-amber-500 to-amber-600 rounded-full"></div>
+                <div className="w-1.5 md:w-2 h-6 md:h-8 bg-gilt rounded-full"></div>
                 İstatistikler
               </h3>
               <div className="grid grid-cols-2 gap-2.5 md:gap-3">
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  className="bg-gradient-to-br from-amber-500/20 to-amber-600/10 backdrop-blur-sm border border-amber-500/30 rounded-xl p-3 md:p-4 hover:shadow-lg transition-all"
+                  className="bg-white/5 border border-orange-300/25 rounded-xl p-3 md:p-4 hover:shadow-lg transition-all"
                 >
-                  <div className="text-2xl md:text-3xl font-black text-amber-400 mb-0.5 md:mb-1">{stats.books}</div>
+                  <div className="text-2xl md:text-3xl font-black text-orange-300 mb-0.5 md:mb-1">{stats.books}</div>
                   <div className="text-[10px] md:text-xs font-semibold text-gray-300">📚 Kitap</div>
                 </motion.div>
                 
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  className="bg-gradient-to-br from-blue-500/20 to-blue-600/10 backdrop-blur-sm border border-blue-500/30 rounded-xl p-3 md:p-4 hover:shadow-lg transition-all"
+                  className="bg-white/5 backdrop-blur-sm border border-blue-500/30 rounded-xl p-3 md:p-4 hover:shadow-lg transition-all"
                 >
                   <div className="text-2xl md:text-3xl font-black text-blue-400 mb-0.5 md:mb-1">{stats.members}</div>
                   <div className="text-[10px] md:text-xs font-semibold text-gray-300">👥 Üye</div>
@@ -268,7 +260,7 @@ export default function Footer() {
 
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  className="bg-gradient-to-br from-green-500/20 to-green-600/10 backdrop-blur-sm border border-green-500/30 rounded-xl p-3 md:p-4 hover:shadow-lg transition-all"
+                  className="bg-white/5 backdrop-blur-sm border border-green-500/30 rounded-xl p-3 md:p-4 hover:shadow-lg transition-all"
                 >
                   <div className="text-2xl md:text-3xl font-black text-green-400 mb-0.5 md:mb-1">{stats.events}</div>
                   <div className="text-[10px] md:text-xs font-semibold text-gray-300">🎉 Etkinlik</div>
@@ -276,7 +268,7 @@ export default function Footer() {
 
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  className="bg-gradient-to-br from-purple-500/20 to-purple-600/10 backdrop-blur-sm border border-purple-500/30 rounded-xl p-3 md:p-4 hover:shadow-lg transition-all"
+                  className="bg-white/5 backdrop-blur-sm border border-purple-500/30 rounded-xl p-3 md:p-4 hover:shadow-lg transition-all"
                 >
                   <div className="text-2xl md:text-3xl font-black text-purple-400 mb-0.5 md:mb-1">{stats.discussions}</div>
                   <div className="text-[10px] md:text-xs font-semibold text-gray-300">💬 Tartışma</div>
@@ -288,7 +280,7 @@ export default function Footer() {
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
-                className="mt-4 md:mt-6 p-3 md:p-4 bg-gray-800/50 backdrop-blur-sm rounded-xl border border-amber-500/20"
+                className="mt-4 md:mt-6 p-3 md:p-4 bg-black/15 rounded-xl border border-orange-300/20"
               >
                 <div className="flex items-center justify-center gap-2 text-xs md:text-sm text-gray-300">
                   <span>Kitap sevgisiyle kalın</span>
@@ -315,12 +307,12 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="pt-6 sm:pt-8 border-t-2 border-amber-500/20"
+            className="pt-6 sm:pt-8 border-t-2 border-orange-300/20"
           >
             <div className="flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6">
               <div className="text-center md:text-left">
                 <p className="text-xs sm:text-sm text-gray-300 font-medium">
-                  © 2024-2025 <span className="text-amber-400 font-bold">Okuyamayanlar Kitap Kulübü</span>
+                  © 2024-{new Date().getFullYear()} <span className="text-orange-300 font-bold">Okuyamayanlar Kitap Kulübü</span>
                 </p>
                 <p className="text-[10px] sm:text-xs text-gray-400 mt-0.5 sm:mt-1">
                   Kutsan Tarafından geliştirildi.
@@ -331,21 +323,21 @@ export default function Footer() {
                 <motion.a
                   href="/privacy-policy"
                   whileHover={{ y: -2 }}
-                  className="text-xs sm:text-sm text-gray-400 hover:text-amber-400 transition-colors font-medium"
+                  className="text-xs sm:text-sm text-gray-400 hover:text-orange-300 transition-colors font-medium"
                 >
                   Gizlilik Politikası
                 </motion.a>
                 <motion.a
                   href="/terms-of-service"
                   whileHover={{ y: -2 }}
-                  className="text-xs sm:text-sm text-gray-400 hover:text-amber-400 transition-colors font-medium"
+                  className="text-xs sm:text-sm text-gray-400 hover:text-orange-300 transition-colors font-medium"
                 >
                   Kullanım Şartları
                 </motion.a>
                 <motion.a
                   href="/cookie-policy"
                   whileHover={{ y: -2 }}
-                  className="text-xs sm:text-sm text-gray-400 hover:text-amber-400 transition-colors font-medium"
+                  className="text-xs sm:text-sm text-gray-400 hover:text-orange-300 transition-colors font-medium"
                 >
                   Çerez Politikası
                 </motion.a>

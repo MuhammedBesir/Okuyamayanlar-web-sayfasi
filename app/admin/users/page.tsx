@@ -156,7 +156,7 @@ export default function AdminUsersPage() {
 
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold mb-2 text-foreground">
               Kullanıcı Yönetimi
             </h1>
             <p className="text-muted-foreground">
@@ -185,7 +185,7 @@ export default function AdminUsersPage() {
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-4 flex-1">
                   {/* Profil Resmi */}
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg flex-shrink-0">
                     {user.name?.charAt(0) || 'U'}
                   </div>
 
@@ -196,13 +196,13 @@ export default function AdminUsersPage() {
                         <span className="text-sm text-muted-foreground">@{user.username}</span>
                       )}
                       {isSuperAdmin(user.email) && (
-                        <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 border-0">
+                        <Badge className="bg-gilt border-0">
                           <Crown className="h-3 w-3 mr-1" />
                           Süper Admin
                         </Badge>
                       )}
                       {user.role === "ADMIN" && !isSuperAdmin(user.email) && (
-                        <Badge className="bg-gradient-to-r from-amber-500 to-orange-500">
+                        <Badge className="bg-primary">
                           <Shield className="h-3 w-3 mr-1" />
                           Admin
                         </Badge>

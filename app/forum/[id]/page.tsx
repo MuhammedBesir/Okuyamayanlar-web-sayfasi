@@ -42,8 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         images: [
           {
             url: topic.image || '/og-forum.jpg',
-            width: 1200,
-            height: 630,
+            width: 1024,
+            height: 1024,
             alt: topic.title,
           },
         ],

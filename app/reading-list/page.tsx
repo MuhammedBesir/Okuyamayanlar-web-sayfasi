@@ -109,7 +109,7 @@ export default function ReadingListPage() {
       <div className="mb-8">
         <Button variant="ghost" className="mb-4" asChild><Link href="/profile"><ArrowLeft className="h-4 w-4 mr-2" />Profile Dön</Link></Button>
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">Okuma Listem</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">Okuma Listem</h1>
           <p className="text-muted-foreground text-lg mb-6">Okumak istediğiniz ve okuduğunuz kitapları takip edin</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             <Card><CardContent className="p-4"><div className="flex items-center gap-3"><div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg"><BookOpen className="h-5 w-5 text-purple-600" /></div><div><p className="text-2xl font-bold">{items.length}</p><p className="text-xs text-muted-foreground">Toplam</p></div></div></CardContent></Card>

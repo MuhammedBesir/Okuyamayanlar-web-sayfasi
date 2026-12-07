@@ -184,7 +184,7 @@ export default function AdminBooksPage() {
             </Link>
           </Button>
           <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold text-foreground">
               Kitap Yönetimi
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -192,7 +192,7 @@ export default function AdminBooksPage() {
             </p>
           </div>
         </div>
-        <Button className="gap-2 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700" asChild>
+        <Button className="gap-2 bg-primary" asChild>
           <Link href="/admin/books/new">
             <Plus className="h-4 w-4" />
             Yeni Kitap
@@ -228,7 +228,7 @@ export default function AdminBooksPage() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4 flex-1">
-                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-lg bg-primary flex items-center justify-center">
                         <BookOpen className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
@@ -297,7 +297,7 @@ export default function AdminBooksPage() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4 flex-1">
-                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-lg bg-destructive flex items-center justify-center">
                         <BookOpen className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
@@ -399,7 +399,7 @@ export default function AdminBooksPage() {
               <Button
                 onClick={handleBorrow}
                 disabled={!selectedUser}
-                className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-600"
+                className="flex-1 bg-primary"
               >
                 Ödünç Ver
               </Button>

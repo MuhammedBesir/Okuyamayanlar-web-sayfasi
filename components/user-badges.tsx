@@ -80,7 +80,7 @@ export default function UserBadges() {
   if (loading) {
     return (
       <Card className="border-2">
-        <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/20 dark:to-pink-950/20">
+        <CardHeader className="bg-muted">
           <CardTitle className="flex items-center gap-2">
             <Award className="h-5 w-5 text-purple-600" />
             Rozetlerim
@@ -97,7 +97,7 @@ export default function UserBadges() {
 
   return (
     <Card className="border-2 hover:border-purple-200 dark:hover:border-purple-800 transition-all duration-300 hover:shadow-xl">
-      <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/20 dark:to-pink-950/20 p-4 sm:p-6">
+      <CardHeader className="bg-muted p-4 sm:p-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <div className="p-1.5 sm:p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex-shrink-0">
@@ -113,7 +113,7 @@ export default function UserBadges() {
           <button
             onClick={checkBadges}
             disabled={checking}
-            className="px-3 sm:px-4 py-2 sm:py-2.5 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:opacity-50 text-white rounded-lg text-xs sm:text-sm font-medium transition-all hover:scale-105 w-full sm:w-auto whitespace-nowrap"
+            className="px-3 sm:px-4 py-2 sm:py-2.5 bg-gilt disabled:opacity-50 text-white rounded-lg text-xs sm:text-sm font-medium transition-all hover:scale-105 w-full sm:w-auto whitespace-nowrap"
           >
             {checking ? '⏳ Kontrol ediliyor...' : '🔍 Yeni Rozet Kontrol Et'}
           </button>
@@ -183,7 +183,7 @@ export default function UserBadges() {
               {badges.lockedBadges.slice(0, 8).map((badge) => (
                 <div
                   key={badge.id}
-                  className="group relative p-4 rounded-xl border-2 border-gray-200 dark:border-gray-800 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 opacity-60 hover:opacity-80 transition-all duration-300 cursor-pointer"
+                  className="group relative p-4 rounded-xl border-2 border-gray-200 dark:border-gray-800 bg-muted opacity-60 hover:opacity-80 transition-all duration-300 cursor-pointer"
                   title={badge.description}
                 >
                   <div className="text-center">

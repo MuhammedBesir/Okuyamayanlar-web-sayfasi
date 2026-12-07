@@ -2,59 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Okuyamayanlar tasarım sistemi
+  Kimlik: eski kitap cildi. Cilt yeşili (primary), yaldız hardalı (accent),
+  serin kağıt beyazı zemin. Başlıklar Literata (serif), metin Instrument Sans.
+*/
 @layer base {
   :root {
-    /* Sıcak ve sade kitap kulübü renk paleti */
-    --background: 43 47% 97%;
-    --foreground: 20 14% 12%;
-    --card: 40 40% 98%;
-    --card-foreground: 20 14% 12%;
-    --popover: 40 40% 99%;
-    --popover-foreground: 20 14% 12%;
-    --primary: 25 85% 58%;
-    --primary-foreground: 60 9% 98%;
-    --secondary: 38 39% 88%;
-    --secondary-foreground: 20 14% 12%;
-    --muted: 43 30% 93%;
-    --muted-foreground: 25 8% 45%;
-    --accent: 36 64% 82%;
-    --accent-foreground: 20 14% 12%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 60 9% 98%;
-    --border: 40 20% 88%;
-    --input: 40 20% 88%;
-    --ring: 25 85% 58%;
-    --radius: 0.75rem;
-
-    /* Özel kitap kulübü renkleri */
-    --warm-brown: 25 45% 37%;
-    --soft-orange: 33 100% 76%;
-    --cream: 43 74% 91%;
-    --coffee: 30 30% 25%;
-    --paper: 48 29% 94%;
+    --background: 0 0% 100%;
+    --foreground: 150 20% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 150 20% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 20% 8%;
+    --primary: 156 85% 26%;        /* #0A7B4E zümrüt */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 145 45% 94%;      /* nane */
+    --secondary-foreground: 150 20% 8%;
+    --muted: 145 45% 95%;
+    --muted-foreground: 150 10% 26%;
+    --accent: 44 97% 88%;
+    --accent-foreground: 35 80% 18%;
+    --gilt: 42 96% 50%;            /* #F9B208 yaldız */
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 145 22% 87%;
+    --input: 145 18% 80%;
+    --ring: 156 85% 26%;
+    --radius: 0.5rem;
   }
 
   .dark {
-    /* Karanlık mod - sıcak ve okunabilir */
-    --background: 240 10% 8%;
-    --foreground: 43 20% 90%;
-    --card: 240 10% 11%;
-    --card-foreground: 43 20% 90%;
-    --popover: 240 10% 11%;
-    --popover-foreground: 43 20% 90%;
-    --primary: 25 85% 60%;
-    --primary-foreground: 60 9% 98%;
-    --secondary: 240 10% 20%;
-    --secondary-foreground: 43 20% 90%;
-    --muted: 240 10% 18%;
-    --muted-foreground: 38 15% 60%;
-    --accent: 30 40% 30%;
-    --accent-foreground: 43 20% 90%;
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 43 20% 90%;
-    --border: 240 10% 22%;
-    --input: 240 10% 22%;
-    --ring: 25 85% 60%;
+    --background: 155 45% 5%;      /* #07150F */
+    --foreground: 140 20% 95%;
+    --card: 155 38% 8%;
+    --card-foreground: 140 20% 95%;
+    --popover: 155 38% 8%;
+    --popover-foreground: 140 20% 95%;
+    --primary: 152 60% 48%;        /* #31C47F */
+    --primary-foreground: 155 45% 5%;
+    --secondary: 155 30% 13%;
+    --secondary-foreground: 140 20% 95%;
+    --muted: 155 30% 12%;
+    --muted-foreground: 145 12% 76%;
+    --accent: 40 60% 18%;
+    --accent-foreground: 44 97% 75%;
+    --gilt: 44 97% 58%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 155 25% 17%;
+    --input: 155 25% 21%;
+    --ring: 152 60% 48%;
   }
 }
 
@@ -62,58 +60,55 @@
   * {
     @apply border-border;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: hsl(var(--gilt) / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
-  /* Prevent layout shift */
   img,
   video {
     max-width: 100%;
     height: auto;
   }
 
-  /* Reserve space for lazy loaded images */
-  img[loading="lazy"] {
-    min-height: 1px;
-  }
-
-  /* Mobile optimizations */
-  @media (max-width: 640px) {
-    html {
-      font-size: 14px;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      line-height: 2rem;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-      line-height: 1.75rem;
-    }
-
-    h3 {
-      font-size: 1.25rem;
-      line-height: 1.5rem;
-    }
-
-    p {
-      font-size: 0.875rem;
-      line-height: 1.25rem;
-    }
-  }
-
-  /* Touch optimization */
+  /* Dokunmatik cihazlarda butonlar en az 44px */
   @media (hover: none) and (pointer: coarse) {
     button,
-    a,
     [role="button"] {
       min-height: 44px;
-      min-width: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 }

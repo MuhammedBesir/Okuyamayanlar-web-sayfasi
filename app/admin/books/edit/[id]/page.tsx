@@ -172,7 +172,7 @@ export default function EditBookPage() {
             </Link>
           </Button>
           <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold text-foreground">
               Kitap Düzenle
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -301,7 +301,7 @@ export default function EditBookPage() {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="gap-2 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700"
+                  className="gap-2 bg-primary"
                 >
                   <Save className="h-4 w-4" />
                   {loading ? "Güncelleniyor..." : "Güncelle"}

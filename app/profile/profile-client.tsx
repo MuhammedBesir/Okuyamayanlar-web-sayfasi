@@ -167,7 +167,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
       {/* Modern Profile Header with Animation */}
       <motion.div variants={itemVariants} className="mb-6 md:mb-8">
         <Card className="overflow-hidden border-2 hover:border-primary/50 transition-all duration-500 hover:shadow-2xl group">
-          <div className="h-32 md:h-40 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 relative overflow-hidden">
+          <div className="h-32 md:h-40 bg-primary relative overflow-hidden">
             {/* Animated background pattern */}
             <div className="absolute inset-0 opacity-20">
               <div className="absolute top-0 left-0 w-full h-full">
@@ -220,7 +220,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
                     src={user.image || generateCartoonAvatar(user.email || user.name || 'user', 'avataaars')} 
                     alt={user.name || ""} 
                   />
-                  <AvatarFallback className="text-4xl md:text-5xl bg-gradient-to-br from-amber-500 to-orange-600 text-white">
+                  <AvatarFallback className="text-4xl md:text-5xl bg-primary text-primary-foreground">
                     {user.name?.charAt(0) || "U"}
                   </AvatarFallback>
                 </Avatar>
@@ -228,7 +228,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
                 {/* Streak badge */}
                 {stats.readingStreak > 0 && (
                   <motion.div 
-                    className="absolute -bottom-2 -right-2 bg-gradient-to-r from-orange-500 to-red-500 text-white p-3 rounded-full shadow-xl"
+                    className="absolute -bottom-2 -right-2 bg-destructive text-white p-3 rounded-full shadow-xl"
                     animate={{
                       rotate: [0, 10, -10, 0],
                     }}
@@ -244,7 +244,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
               
               <div className="flex-1 text-center md:text-left mt-4 w-full">
                 <motion.h1 
-                  className="text-3xl md:text-5xl font-black mb-3 bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent"
+                  className="text-3xl md:text-5xl font-black mb-3 bg-primary bg-clip-text text-transparent"
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
@@ -269,7 +269,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
                   </motion.div>
                   {stats.readingStreak > 0 && (
                     <motion.div 
-                      className="flex items-center gap-2 bg-gradient-to-r from-orange-500 to-red-500 text-white px-2 md:px-3 py-1 rounded-full whitespace-nowrap"
+                      className="flex items-center gap-2 bg-destructive text-white px-2 md:px-3 py-1 rounded-full whitespace-nowrap"
                       whileHover={{ scale: 1.05 }}
                       animate={{
                         boxShadow: ['0 0 0 0 rgba(249, 115, 22, 0.4)', '0 0 0 10px rgba(249, 115, 22, 0)'],
@@ -317,7 +317,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
                 
                 <div className="flex flex-col sm:flex-row flex-wrap gap-2 justify-center md:justify-start">
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Button className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-sm md:text-base h-10 shadow-lg hover:shadow-xl w-full sm:w-auto" asChild>
+                    <Button className="bg-primary text-sm md:text-base h-10 shadow-lg hover:shadow-xl w-full sm:w-auto" asChild>
                       <Link href="/reading-list">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Okuma Listem
@@ -325,7 +325,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
                     </Button>
                   </motion.div>
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-sm md:text-base h-10 shadow-lg hover:shadow-xl w-full sm:w-auto" asChild>
+                    <Button className="bg-gilt text-sm md:text-base h-10 shadow-lg hover:shadow-xl w-full sm:w-auto" asChild>
                       <Link href="/profile/edit">
                         <Edit className="mr-2 h-4 w-4" />
                         Profili Düzenle
@@ -343,7 +343,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                     <Button 
                       variant="destructive" 
-                      className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-sm md:text-base h-10 w-full sm:w-auto" 
+                      className="bg-destructive text-sm md:text-base h-10 w-full sm:w-auto" 
                       onClick={handleDeleteAccount}
                       disabled={isDeleting}
                     >
@@ -410,7 +410,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
         <motion.div variants={itemVariants}>
           <Card className="border-2 hover:border-amber-200 dark:hover:border-amber-800 transition-all duration-300 hover:shadow-2xl group overflow-hidden">
             <Link href="/reading-list">
-              <CardHeader className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 p-4 sm:p-6 relative cursor-pointer">
+              <CardHeader className="bg-muted p-4 sm:p-6 relative cursor-pointer">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl" />
                 <div className="flex items-center justify-between relative z-10">
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
@@ -500,7 +500,7 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
 
         <motion.div variants={itemVariants}>
           <Card className="border-2 hover:border-blue-200 dark:hover:border-blue-800 transition-all duration-300 hover:shadow-2xl group overflow-hidden">
-            <CardHeader className="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-950/20 dark:to-cyan-950/20 p-4 sm:p-6 relative">
+            <CardHeader className="bg-muted p-4 sm:p-6 relative">
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl" />
               <div className="flex items-center gap-2 sm:gap-3 relative z-10 min-w-0">
                 <motion.div 

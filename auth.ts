@@ -7,6 +7,10 @@ import bcrypt from 'bcryptjs';
 import type { User } from 'next-auth';
 import { sendWelcomeEmail } from '@/lib/email';
 
+// Kendi domain'inde (ör. .ornek.com) www ve www'suz ortak cookie için COOKIE_DOMAIN ayarla.
+// Boş bırakılırsa cookie mevcut host'a yazılır (vercel.app adreslerinde gerekli).
+const cookieDomain = process.env.COOKIE_DOMAIN || undefined;
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
   debug: process.env.NODE_ENV === 'development', // Development'ta debug logları
   adapter: PrismaAdapter(prisma) as any,
@@ -20,8 +24,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         sameSite: 'lax',
         path: '/',
         secure: process.env.NODE_ENV === 'production',
-        // Domain ayarı: .okuyamayanlar.com.tr (hem www hem www'suz çalışır)
-        domain: process.env.NODE_ENV === 'production' ? '.okuyamayanlar.com.tr' : undefined,
+        domain: cookieDomain,
       },
     },
     sessionToken: {
@@ -31,7 +34,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         sameSite: 'lax',
         path: '/',
         secure: process.env.NODE_ENV === 'production',
-        domain: process.env.NODE_ENV === 'production' ? '.okuyamayanlar.com.tr' : undefined,
+        domain: cookieDomain,
       },
     },
     callbackUrl: {
@@ -41,7 +44,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         sameSite: 'lax',
         path: '/',
         secure: process.env.NODE_ENV === 'production',
-        domain: process.env.NODE_ENV === 'production' ? '.okuyamayanlar.com.tr' : undefined,
+        domain: cookieDomain,
       },
     },
     csrfToken: {
@@ -51,7 +54,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         sameSite: 'lax',
         path: '/',
         secure: process.env.NODE_ENV === 'production',
-        domain: process.env.NODE_ENV === 'production' ? '.okuyamayanlar.com.tr' : undefined,
+        domain: cookieDomain,
       },
     },
   },

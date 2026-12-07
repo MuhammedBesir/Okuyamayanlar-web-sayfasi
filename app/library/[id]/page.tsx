@@ -40,8 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         images: [
           {
             url: book.coverImage || '/og-library.jpg',
-            width: 1200,
-            height: 630,
+            width: 1024,
+            height: 1024,
             alt: book.title,
           },
         ],

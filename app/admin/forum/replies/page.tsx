@@ -217,7 +217,7 @@ export default function AdminRepliesPage() {
                   {/* Image */}
                   {reply.image && (
                     <div className="rounded-lg overflow-hidden max-w-md border">
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={reply.image} 
                         alt="Reply" 
                         className="w-full max-h-48 object-contain"

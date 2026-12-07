@@ -614,9 +614,9 @@ export default function ForumTopicPage() {
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground">
               <div className="flex flex-col xs:flex-row items-start xs:items-center gap-2 xs:gap-3 sm:gap-4 w-full sm:w-auto">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold flex-shrink-0">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold flex-shrink-0">
                     {topic.user.image ? (
-                      <img src={topic.user.image} alt={topic.user.name || "User"} className="w-full h-full rounded-full object-cover" />
+                      <img loading="lazy" decoding="async" src={topic.user.image} alt={topic.user.name || "User"} className="w-full h-full rounded-full object-cover" />
                     ) : (
                       topic.user.name?.charAt(0) || "?"
                     )}
@@ -689,7 +689,7 @@ export default function ForumTopicPage() {
             
             {topic.image && (
               <div className="rounded-lg overflow-hidden">
-                <img 
+                <img loading="lazy" decoding="async" 
                   src={topic.image} 
                   alt="Topic" 
                   className="w-full max-h-64 sm:max-h-80 md:max-h-96 object-contain"
@@ -715,9 +715,9 @@ export default function ForumTopicPage() {
               <Card key={reply.id} id={`reply-${reply.id}`} className="scroll-mt-20 sm:scroll-mt-24">
                 <CardContent className="p-3 sm:p-4">
                   <div className="flex gap-2 sm:gap-3">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold flex-shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold flex-shrink-0">
                       {reply.user.image ? (
-                        <img src={reply.user.image} alt={reply.user.name || "User"} className="w-full h-full rounded-full object-cover" />
+                        <img loading="lazy" decoding="async" src={reply.user.image} alt={reply.user.name || "User"} className="w-full h-full rounded-full object-cover" />
                       ) : (
                         <span className="text-xs sm:text-base">{reply.user.name?.charAt(0) || "?"}</span>
                       )}
@@ -850,7 +850,7 @@ export default function ForumTopicPage() {
                           
                           {reply.image && (
                             <div className="mt-2 sm:mt-3 rounded-lg overflow-hidden max-w-full sm:max-w-md">
-                              <img 
+                              <img loading="lazy" decoding="async" 
                                 src={reply.image} 
                                 alt="Reply" 
                                 className="w-full max-h-40 sm:max-h-48 object-contain"

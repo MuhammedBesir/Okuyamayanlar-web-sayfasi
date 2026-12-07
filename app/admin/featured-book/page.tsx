@@ -540,7 +540,7 @@ export default function FeaturedBookAdminPage() {
                     className="border rounded p-4 hover:shadow-md transition-shadow"
                   >
                     <div className="flex gap-4">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={featured.coverImage}
                         alt={featured.title}
                         className="w-20 h-28 object-cover rounded"

@@ -51,7 +51,7 @@ export default async function AdminPage() {
       {/* Header */}
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-bold mb-2 text-foreground">
             Admin Panel
           </h1>
           <p className="text-muted-foreground text-lg">
@@ -70,7 +70,7 @@ export default async function AdminPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <Button 
           size="lg" 
-          className="h-auto py-6 flex flex-col gap-2 bg-gradient-to-br from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700"
+          className="h-auto py-6 flex flex-col gap-2 bg-primary"
           asChild
         >
           <Link href="/admin/books">
@@ -181,7 +181,7 @@ export default async function AdminPage() {
 
       {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        <Card className="bg-gradient-to-br from-blue-50 via-cyan-50 to-blue-50 dark:from-blue-950/20 dark:via-cyan-950/20 dark:to-blue-950/20 border-blue-200 dark:border-blue-800 hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="bg-muted border-blue-200 dark:border-blue-800 hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Toplam Kitap</CardTitle>
             <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-full">
@@ -197,7 +197,7 @@ export default async function AdminPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/20 dark:via-teal-950/20 dark:to-emerald-950/20 border-emerald-200 dark:border-emerald-800 hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="bg-muted border-emerald-200 dark:border-emerald-800 hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Toplam Üye</CardTitle>
             <div className="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-full">
@@ -213,7 +213,7 @@ export default async function AdminPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-violet-50 via-purple-50 to-violet-50 dark:from-violet-950/20 dark:via-purple-950/20 dark:to-violet-950/20 border-violet-200 dark:border-violet-800 hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="bg-muted border-violet-200 dark:border-violet-800 hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Etkinlikler</CardTitle>
             <div className="p-2 bg-violet-100 dark:bg-violet-900/30 rounded-full">
@@ -229,7 +229,7 @@ export default async function AdminPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-amber-50 via-orange-50 to-amber-50 dark:from-amber-950/20 dark:via-orange-950/20 dark:to-amber-950/20 border-amber-200 dark:border-amber-800 hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Card className="bg-muted border-amber-200 dark:border-amber-800 hover:shadow-xl transition-all duration-300 hover:scale-105">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Forum Konuları</CardTitle>
             <div className="p-2 bg-amber-100 dark:bg-amber-900/30 rounded-full">
@@ -249,7 +249,7 @@ export default async function AdminPage() {
       {/* Recent Activity */}
       <div className="grid gap-6 md:grid-cols-2">
         <Card className="border-2 hover:border-blue-200 dark:hover:border-blue-800 transition-all duration-300 hover:shadow-xl">
-          <CardHeader className="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-950/20 dark:to-cyan-950/20 border-b">
+          <CardHeader className="bg-muted border-b">
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle>Son Kullanıcılar</CardTitle>
@@ -268,7 +268,7 @@ export default async function AdminPage() {
                   className="flex items-center justify-between p-3 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-950/20 transition-colors border border-transparent hover:border-blue-200 dark:hover:border-blue-800"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-white font-bold">
+                    <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold">
                       {user.name?.charAt(0) || 'U'}
                     </div>
                     <div>
@@ -286,7 +286,7 @@ export default async function AdminPage() {
         </Card>
 
         <Card className="border-2 hover:border-violet-200 dark:hover:border-violet-800 transition-all duration-300 hover:shadow-xl">
-          <CardHeader className="bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-950/20 dark:to-purple-950/20 border-b">
+          <CardHeader className="bg-muted border-b">
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle>Son Eklenen Kitaplar</CardTitle>
@@ -305,7 +305,7 @@ export default async function AdminPage() {
                   className="flex items-center justify-between p-3 rounded-lg hover:bg-violet-50 dark:hover:bg-violet-950/20 transition-colors border border-transparent hover:border-violet-200 dark:hover:border-violet-800"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded bg-gilt flex items-center justify-center">
                       <BookOpen className="h-5 w-5 text-white" />
                     </div>
                     <div>

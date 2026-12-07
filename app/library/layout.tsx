@@ -9,8 +9,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/og-library.jpg',
-        width: 1200,
-        height: 630,
+        width: 1024,
+        height: 1024,
         alt: 'Okuyamayanlar Kütüphane',
       },
     ],

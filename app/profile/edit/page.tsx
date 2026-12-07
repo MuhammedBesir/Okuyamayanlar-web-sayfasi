@@ -120,7 +120,7 @@ export default function EditProfilePage() {
         className="space-y-4 md:space-y-6"
       >
         <div>
-          <h1 className="text-2xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-5xl font-bold mb-2 text-foreground">
             Profili Düzenle
           </h1>
           <p className="text-muted-foreground text-sm md:text-lg">
@@ -148,7 +148,7 @@ export default function EditProfilePage() {
                   src={customAvatar || selectedAvatar || generateCartoonAvatar(session?.user?.email || session?.user?.name || 'user', 'avataaars')} 
                   alt={name} 
                 />
-                <AvatarFallback className="text-2xl md:text-4xl bg-gradient-to-br from-amber-500 to-orange-600 text-white">
+                <AvatarFallback className="text-2xl md:text-4xl bg-primary text-primary-foreground">
                   {name?.charAt(0) || "U"}
                 </AvatarFallback>
               </Avatar>
@@ -184,7 +184,7 @@ export default function EditProfilePage() {
                         : "border-transparent hover:border-amber-300"
                     }`}
                   >
-                    <img src={avatar} alt={`Avatar ${index + 1}`} className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={avatar} alt={`Avatar ${index + 1}`} className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -237,7 +237,7 @@ export default function EditProfilePage() {
             <Button 
               onClick={handleSaveProfile}
               disabled={loading}
-              className="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 h-9 md:h-10 text-sm md:text-base"
+              className="w-full bg-primary h-9 md:h-10 text-sm md:text-base"
             >
               <Save className="h-4 w-4 mr-2" />
               {loading ? "Kaydediliyor..." : "Profili Kaydet"}
@@ -246,7 +246,7 @@ export default function EditProfilePage() {
         </Card>
 
         {/* Password Change Link */}
-        <Card className="border-2 border-purple-200 dark:border-purple-800 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/20 dark:to-pink-950/20">
+        <Card className="border-2 border-purple-200 dark:border-purple-800 bg-muted">
           <CardContent className="p-4 md:p-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3 md:gap-4">
@@ -258,7 +258,7 @@ export default function EditProfilePage() {
                   <p className="text-xs md:text-sm text-muted-foreground">Hesabınızı korumak için şifrenizi değiştirin</p>
                 </div>
               </div>
-              <Button asChild className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 h-9 md:h-10 text-sm md:text-base w-full sm:w-auto">
+              <Button asChild className="bg-gilt h-9 md:h-10 text-sm md:text-base w-full sm:w-auto">
                 <Link href="/profile/change-password">
                   <Lock className="h-4 w-4 mr-2" />
                   Şifre Değiştir

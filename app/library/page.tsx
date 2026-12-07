@@ -125,7 +125,7 @@ function LibraryContent() {
   return (
     <div className="container max-w-7xl px-3 py-4 sm:px-4 sm:py-8">
       <div className="mb-4 sm:mb-6 md:mb-8">
-        <h1 className="mb-2 bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-2xl font-bold text-transparent sm:mb-3 sm:text-3xl md:mb-4 md:text-4xl lg:text-5xl">
+        <h1 className="mb-2 text-2xl font-bold text-foreground sm:mb-3 sm:text-3xl md:mb-4 md:text-4xl lg:text-5xl">
           Kütüphane
         </h1>
         <p className="text-xs text-muted-foreground sm:text-sm md:text-base lg:text-lg">
@@ -133,7 +133,7 @@ function LibraryContent() {
         </p>
 
         <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3 md:mt-6 md:grid-cols-4 md:gap-4">
-          <div className="rounded-lg border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-2.5 dark:border-amber-800 dark:from-amber-950/20 dark:to-orange-950/20 sm:p-3 md:p-4">
+          <div className="rounded-lg border border-amber-200 bg-muted p-2.5 dark:border-amber-800 sm:p-3 md:p-4">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <BookOpen className="h-4 w-4 text-amber-600 sm:h-5 sm:w-5" />
               <div>
@@ -144,7 +144,7 @@ function LibraryContent() {
               </div>
             </div>
           </div>
-          <div className="rounded-lg border border-blue-200 bg-gradient-to-br from-blue-50 to-cyan-50 p-2.5 dark:border-blue-800 dark:from-blue-950/20 dark:to-cyan-950/20 sm:p-3 md:p-4">
+          <div className="rounded-lg border border-blue-200 bg-muted p-2.5 dark:border-blue-800 sm:p-3 md:p-4">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <Star className="h-4 w-4 text-blue-600 sm:h-5 sm:w-5" />
               <div>
@@ -155,7 +155,7 @@ function LibraryContent() {
               </div>
             </div>
           </div>
-          <div className="rounded-lg border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 p-2.5 dark:border-green-800 dark:from-green-950/20 dark:to-emerald-950/20 sm:p-3 md:p-4">
+          <div className="rounded-lg border border-green-200 bg-muted p-2.5 dark:border-green-800 sm:p-3 md:p-4">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <TrendingUp className="h-4 w-4 text-green-600 sm:h-5 sm:w-5" />
               <div>
@@ -166,7 +166,7 @@ function LibraryContent() {
               </div>
             </div>
           </div>
-          <div className="rounded-lg border border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 p-2.5 dark:border-purple-800 dark:from-purple-950/20 dark:to-pink-950/20 sm:p-3 md:p-4">
+          <div className="rounded-lg border border-purple-200 bg-muted p-2.5 dark:border-purple-800 sm:p-3 md:p-4">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <Calendar className="h-4 w-4 text-purple-600 sm:h-5 sm:w-5" />
               <div>
@@ -194,14 +194,14 @@ function LibraryContent() {
         {/* Kompakt Filtre Kartları */}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {/* Kategori */}
-          <div className="overflow-hidden rounded-lg border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 dark:border-amber-800/50 dark:from-amber-950/20 dark:to-orange-950/20">
+          <div className="overflow-hidden rounded-lg border border-amber-200 bg-muted dark:border-amber-800/50">
             <button
               onClick={() => setCategoryExpanded(!categoryExpanded)}
               className="flex w-full items-center justify-between p-3 transition-colors hover:bg-amber-100/50 dark:hover:bg-amber-900/20 sm:p-4"
             >
               <div className="flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-amber-600" />
-                <h3 className="text-xs font-bold text-amber-900 dark:text-amber-100 sm:text-sm">
+                <h3 className="text-xs font-bold text-foreground sm:text-sm">
                   Kategori
                 </h3>
                 <span className="rounded-full bg-amber-200 px-2 py-0.5 text-xs text-amber-600 dark:bg-amber-900/50 dark:text-amber-400">
@@ -226,7 +226,7 @@ function LibraryContent() {
                       onClick={() => setSelectedGenre(genre)}
                       className={`h-7 rounded-md px-2.5 text-xs font-medium transition-all ${
                         selectedGenre === genre
-                          ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-sm hover:from-amber-700 hover:to-orange-700'
+                          ? 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90'
                           : 'border-amber-300 bg-white text-amber-700 hover:bg-amber-100 dark:border-amber-700 dark:bg-gray-800 dark:text-amber-300 dark:hover:bg-amber-900/30'
                       }`}
                     >
@@ -258,7 +258,7 @@ function LibraryContent() {
           </div>
 
           {/* Durum */}
-          <div className="overflow-hidden rounded-lg border border-blue-200 bg-gradient-to-br from-blue-50 to-cyan-50 dark:border-blue-800/50 dark:from-blue-950/20 dark:to-cyan-950/20">
+          <div className="overflow-hidden rounded-lg border border-blue-200 bg-muted dark:border-blue-800/50">
             <button
               onClick={() => setStatusExpanded(!statusExpanded)}
               className="flex w-full items-center justify-between p-3 transition-colors hover:bg-blue-100/50 dark:hover:bg-blue-900/20 sm:p-4"
@@ -292,7 +292,7 @@ function LibraryContent() {
                     onClick={() => setAvailabilityFilter('all')}
                     className={`h-7 rounded-md px-2.5 text-xs font-medium transition-all ${
                       availabilityFilter === 'all'
-                        ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-sm hover:from-blue-700 hover:to-cyan-700'
+                        ? 'bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm hover:from-blue-700 hover:to-cyan-700'
                         : 'border-blue-300 bg-white text-blue-700 hover:bg-blue-100 dark:border-blue-700 dark:bg-gray-800 dark:text-blue-300 dark:hover:bg-blue-900/30'
                     }`}
                   >
@@ -304,7 +304,7 @@ function LibraryContent() {
                     onClick={() => setAvailabilityFilter('available')}
                     className={`h-7 rounded-md px-2.5 text-xs font-medium transition-all ${
                       availabilityFilter === 'available'
-                        ? 'bg-gradient-to-r from-green-600 to-emerald-600 text-white shadow-sm hover:from-green-700 hover:to-emerald-700'
+                        ? 'bg-green-600 hover:bg-green-700 text-white shadow-sm hover:from-green-700 hover:to-emerald-700'
                         : 'border-green-300 bg-white text-green-700 hover:bg-green-100 dark:border-green-700 dark:bg-gray-800 dark:text-green-300 dark:hover:bg-green-900/30'
                     }`}
                   >
@@ -316,7 +316,7 @@ function LibraryContent() {
                     onClick={() => setAvailabilityFilter('borrowed')}
                     className={`h-7 rounded-md px-2.5 text-xs font-medium transition-all ${
                       availabilityFilter === 'borrowed'
-                        ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-sm hover:from-red-700 hover:to-rose-700'
+                        ? 'bg-destructive hover:bg-destructive/90 text-primary-foreground shadow-sm hover:from-red-700 hover:to-rose-700'
                         : 'border-red-300 bg-white text-red-700 hover:bg-red-100 dark:border-red-700 dark:bg-gray-800 dark:text-red-300 dark:hover:bg-red-900/30'
                     }`}
                   >
@@ -406,7 +406,7 @@ function LibraryContent() {
                             >
                               {difference >= 1 ? (
                                 // Tam yıldız
-                                <Star className="h-full w-full fill-amber-400 text-amber-400" />
+                                <Star className="h-full w-full fill-orange-400 text-orange-400" />
                               ) : difference > 0 ? (
                                 // Kısmi yıldız
                                 <>
@@ -415,7 +415,7 @@ function LibraryContent() {
                                     className="absolute inset-0 overflow-hidden"
                                     style={{ width: `${difference * 100}%` }}
                                   >
-                                    <Star className="h-full w-full fill-amber-400 text-amber-400" />
+                                    <Star className="h-full w-full fill-orange-400 text-orange-400" />
                                   </div>
                                 </>
                               ) : (
@@ -466,7 +466,7 @@ function LibraryContent() {
 
               <CardFooter className="mt-auto p-2 sm:p-3 md:p-4">
                 <Button
-                  className="h-7 w-full bg-gradient-to-r from-amber-600 to-orange-600 text-xs hover:from-amber-700 hover:to-orange-700 sm:h-8 sm:text-sm md:h-9"
+                  className="h-7 w-full bg-primary text-xs sm:h-8 sm:text-sm md:h-9"
                   size="sm"
                 >
                   Detayları Gör
