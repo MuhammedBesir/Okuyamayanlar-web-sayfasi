@@ -4,6 +4,42 @@ Eskişehir Teknik Üniversitesi'nde kurulan Okuyamayanlar kitap kulübünün web
 
 **Canlı site:** https://okuyamayanlar-web-sayfasi.vercel.app
 
+<p align="center">
+  <img src="docs/media/tanitim.gif" alt="Sitenin tanıtım videosu: ana sayfa, kütüphane, kitap detayı, forum ve karanlık mod" width="720">
+</p>
+
+<p align="center"><a href="docs/media/tanitim.mp4">Tanıtım videosunu yüksek kalitede izle (MP4, 17 sn)</a></p>
+
+## Ekran görüntüleri
+
+| Ana sayfa | Karanlık mod |
+| --- | --- |
+| ![Ana sayfa](docs/media/anasayfa.webp) | ![Ana sayfa, karanlık mod](docs/media/anasayfa-karanlik.webp) |
+
+**Ayın kitabı:** Ana sayfada öne çıkan kitap, alıntısı ve okuma listesine ekleme butonuyla.
+
+![Ana sayfadaki ayın kitabı bölümü](docs/media/ayin-kitabi.webp)
+
+| Kütüphane | Kitap detayı |
+| --- | --- |
+| ![Kütüphane](docs/media/kutuphane.webp) | ![Kitap detay sayfası](docs/media/kitap-detay.webp) |
+
+| Forum | Etkinlik detayı |
+| --- | --- |
+| ![Forum](docs/media/forum.webp) | ![Etkinlik detay sayfası](docs/media/etkinlik-detay.webp) |
+
+| Hakkımızda | Giriş |
+| --- | --- |
+| ![Hakkımızda](docs/media/hakkimizda.webp) | ![Giriş sayfası](docs/media/giris.webp) |
+
+**Mobil görünüm**
+
+<p align="center">
+  <img src="docs/media/mobil.webp" alt="Mobilde ana sayfa" width="280">
+  &nbsp;&nbsp;
+  <img src="docs/media/mobil-karanlik.webp" alt="Mobilde kütüphane, karanlık mod" width="280">
+</p>
+
 ## Özellikler
 
 - **Ana sayfa:** Ayın kitabı, forumdaki güncel başlıklar ve geçmiş buluşmalar.
@@ -88,6 +124,7 @@ lib/            Prisma, e-posta, Cloudinary, yetki yardımcıları
 prisma/         Şema, migration'lar, seed
 scripts/        Bakım betikleri
 public/         Logo ve paylaşım (OG) görselleri
+docs/media/     README ekran görüntüleri ve tanıtım videosu
 auth.ts         Auth.js yapılandırması
 middleware.ts   Korunan sayfalar için yönlendirmeler
 ```
